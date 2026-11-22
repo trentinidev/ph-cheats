@@ -1,0 +1,16 @@
+# Textos do Trentini Cheats em português do Brasil.
+# Formato: CHAVE=Texto. Linhas com # são comentários. \n quebra a linha.
+
+BUTTON_LABEL=CHEATS
+BUTTON_TOOLTIP=Abrir os cheats (F8)
+WINDOW_TITLE=Cheats
+
+TAB_UNSTUCK=Destravar
+TAB_STAFF=Equipe
+TAB_PATIENTS=Pacientes
+TAB_ECONOMY=Economia
+TAB_BUILDING=Construção
+TAB_DIAGNOSIS=Diagnóstico
+TAB_NEEDS=Necessidades
+
+PLACEHOLDER=Os cheats desta aba chegam na Etapa {0}.

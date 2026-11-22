@@ -1,0 +1,16 @@
+# Trentini Cheats strings in English.
+# Format: KEY=Text. Lines starting with # are comments. \n breaks the line.
+
+BUTTON_LABEL=CHEATS
+BUTTON_TOOLTIP=Open the cheats (F8)
+WINDOW_TITLE=Cheats
+
+TAB_UNSTUCK=Unstuck
+TAB_STAFF=Staff
+TAB_PATIENTS=Patients
+TAB_ECONOMY=Economy
+TAB_BUILDING=Building
+TAB_DIAGNOSIS=Diagnosis
+TAB_NEEDS=Needs
+
+PLACEHOLDER=The cheats for this tab arrive in Stage {0}.

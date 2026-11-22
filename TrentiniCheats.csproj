@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Project Hospital roda Unity 2018.2 com Mono no perfil .NET 3.5 (mscorlib 2.0). -->
+    <TargetFramework>net35</TargetFramework>
+    <AssemblyName>TrentiniCheats</AssemblyName>
+    <RootNamespace>TrentiniCheats</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <DebugType>portable</DebugType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>MSB3277</NoWarn>
+
+    <!-- Se o jogo estiver em outro lugar:
+         dotnet build -p:GameDir="D:\Steam\steamapps\common\Project Hospital" -->
+    <GameDir Condition="'$(GameDir)' == ''">S:\SteamLibrary\steamapps\common\Project Hospital</GameDir>
+    <GameManaged>$(GameDir)\ProjectHospital_Data\Managed</GameManaged>
+    <BepInExCore>$(GameDir)\BepInEx\core</BepInExCore>
+    <PluginDir>$(GameDir)\BepInEx\plugins\TrentiniCheats</PluginDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <None Include="lang\*.txt" CopyToOutputDirectory="PreserveNewest" LinkBase="lang" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Assemblies de referência do .NET 3.5 (só para compilar; o jogo traz as dele). -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(BepInExCore)\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepInExCore)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(GameManaged)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameManaged)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(GameManaged)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(GameManaged)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputModule"><HintPath>$(GameManaged)\UnityEngine.InputModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- A <Version> acima é a única fonte da versão: vai para o assembly e para o BepInPlugin. -->
+  <Target Name="GenerateBuildInfo" BeforeTargets="BeforeCompile">
+    <PropertyGroup>
+      <_BuildInfoFile>$(IntermediateOutputPath)BuildInfo.g.cs</_BuildInfoFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_BuildInfoFile)"
+      Lines="// Gerado pelo alvo GenerateBuildInfo, não editar.%0Anamespace TrentiniCheats%0A{%0A    internal static class BuildInfo%0A    {%0A        internal const string Version = &quot;$(Version)&quot;%3B%0A    }%0A}"
+      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(_BuildInfoFile)" />
+      <FileWrites Include="$(_BuildInfoFile)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Depois de compilar, copia a DLL e as strings para BepInEx\plugins\TrentiniCheats. -->
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="Exists('$(GameDir)\BepInEx\plugins')">
+    <ItemGroup>
+      <_LangFiles Include="$(OutDir)lang\*.txt" />
+    </ItemGroup>
+    <Copy SourceFiles="$(OutDir)$(AssemblyName).dll" DestinationFolder="$(PluginDir)" />
+    <Copy SourceFiles="@(_LangFiles)" DestinationFolder="$(PluginDir)\lang" />
+    <Message Importance="high" Text="Copiado para $(PluginDir)" />
+  </Target>
+
+</Project>
