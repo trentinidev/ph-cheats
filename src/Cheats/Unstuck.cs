@@ -247,7 +247,15 @@ namespace TrentiniCheats.Cheats
             {
                 StopActivity(patientEntity);
                 ReleasePatientLinks(patient);
-                patient.Leave(pay: patient.HasBeenTreated());
+                TimeCheats.SuppressUntreated = true;
+                try
+                {
+                    patient.Leave(pay: patient.HasBeenTreated());
+                }
+                finally
+                {
+                    TimeCheats.SuppressUntreated = false;
+                }
             }
             Plugin.Log.LogInfo("Alta forçada: " + patientEntity.Name);
             return Strings.Format("UNS_DISCHARGED", DisplayName(patientEntity));

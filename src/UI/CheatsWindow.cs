@@ -41,6 +41,10 @@ namespace TrentiniCheats.UI
             new Tab { TitleKey = "TAB_BUILDING", Stage = 5, Builder = Pages.BuildingPage.Build, IconInactive = 28, IconActive = 27 },
             new Tab { TitleKey = "TAB_DIAGNOSIS", Stage = 5, Builder = Pages.DiagnosisPage.Build, IconInactive = 273, IconActive = 272 },
             new Tab { TitleKey = "TAB_NEEDS", Stage = 5, Builder = Pages.NeedsPage.Build, Glyph = 639 },
+            // v1.1
+            new Tab { TitleKey = "TAB_HOSPITAL", Stage = 1, Builder = Pages.HospitalPage.Build, IconInactive = 26, IconActive = 25 },
+            new Tab { TitleKey = "TAB_DLCS", Stage = 3, Glyph = 42 },
+            new Tab { TitleKey = "TAB_DEBUG", Stage = 4, IconInactive = 30, IconActive = 29 },
         };
 
         private static GameObject _root;
@@ -73,6 +77,27 @@ namespace TrentiniCheats.UI
             {
                 UISoundManager.sm_instance?.PlaySoundEvent("SFX_UI_WINDOW_CLOSED");
             }
+        }
+
+        /// <summary>Abre a janela (se fechada) já na aba pedida, pela chave do título (ex.: "TAB_HOSPITAL").</summary>
+        public static void Show(string tabKey)
+        {
+            if (_root == null && !Create())
+            {
+                return;
+            }
+            int index = Array.FindIndex(Tabs, t => t.TitleKey == tabKey);
+            if (index >= 0)
+            {
+                _activeTab = index;
+            }
+            if (!_root.activeSelf)
+            {
+                _root.SetActive(true);
+                UISoundManager.sm_instance?.PlaySoundEvent("SFX_UI_WINDOW_OPEN");
+            }
+            SelectTab(_activeTab);
+            _root.GetComponent<DraggablePanelController>()?.MoveToFront();
         }
 
         private static bool Create()

@@ -179,3 +179,47 @@ NDS_SPEED_STAFF=Apply to staff
 NDS_SPEED_PATIENTS=Apply to patients
 NDS_SPEED_HINT=Independent of game speed. Running (emergencies) is unchanged.
 NDS_FREEZE_HINT=No hunger, bladder or tiredness.
+
+# v1.1: new tabs
+TAB_HOSPITAL=Hospital
+TAB_DLCS=DLCs
+TAB_DEBUG=Debug
+
+# Hospital tab
+HSP_TIME=Time
+HSP_CLOCK=Day {0}, {1}
+HSP_SKIP_TO=Skip to:
+HSP_HOUR=Hour:
+HSP_SKIP=Skip
+HSP_STOP=Stop
+HSP_BAD_HOUR=Invalid hour: use 15, 15:30 or 15.5.
+HSP_SKIPPING=fast-forwarding to {0} at {1}x...
+HSP_SPEED=Speed:
+HSP_CURRENT_SPEED=now: {0}x
+HSP_TIME_HINT=Skipping fast-forwards to the hour, like the game's night skip, so nothing is lost. High speeds can be heavy. To freeze the clock, use the game's pause: it already allows building and selecting.
+HSP_AUTOPAUSE=Auto pause
+HSP_PAUSE_COLLAPSE=When a patient collapses
+HSP_PAUSE_DEATH=When a patient dies
+HSP_PAUSE_UNTREATED=When a patient leaves untreated
+HSP_EVENT_COLLAPSE=Paused: {0} collapsed ({1}).
+HSP_EVENT_DEATH=Paused: {0} died ({1}).
+HSP_EVENT_UNTREATED=Paused: {0} left untreated ({1}).
+HSP_CENTER=Center
+HSP_FLOOR=floor {0}
+HSP_REPUTATION=Reputation and insurers
+HSP_LOCK_PRESTIGE=Lock prestige:
+HSP_STARS={0} stars
+HSP_CURRENT_PRESTIGE=Prestige now: {0}
+HSP_PRESTIGE_HINT=The game recalculates prestige all the time, so only locking works: applying once would be undone at the next update.
+HSP_UNLOCK_INSURANCE=Unlock all insurers
+HSP_LOCKED_COUNT={0} locked
+HSP_NOTHING_LOCKED=All insurers are already available.
+HSP_UNLOCKED={0} insurer(s) unlocked. Sign them in the insurance screen.
+HSP_COMPANY_OBJECTIVES=Complete each insurer's current objective
+HSP_NO_COMPANY_OBJECTIVE=No contracted insurer with a pending objective.
+HSP_COMPANY_DONE={0} insurer objective(s) completed; rewards applied.
+HSP_MISSION=Mission or challenge objective
+HSP_NO_OBJECTIVE=No pending objective (sandbox has none).
+HSP_OBJECTIVE=Current: {0} ({1}%)
+HSP_COMPLETE_OBJECTIVE=Complete current objective
+HSP_OBJECTIVE_DONE=Objective completed: {0}

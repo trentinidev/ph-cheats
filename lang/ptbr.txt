@@ -179,3 +179,47 @@ NDS_SPEED_STAFF=Aplicar à equipe
 NDS_SPEED_PATIENTS=Aplicar aos pacientes
 NDS_SPEED_HINT=Independente da velocidade do jogo. Correr (emergência) não muda.
 NDS_FREEZE_HINT=Sem fome, bexiga nem cansaço.
+
+# v1.1: abas novas
+TAB_HOSPITAL=Hospital
+TAB_DLCS=DLCs
+TAB_DEBUG=Depuração
+
+# Aba Hospital
+HSP_TIME=Tempo
+HSP_CLOCK=Dia {0}, {1}
+HSP_SKIP_TO=Pular para:
+HSP_HOUR=Hora:
+HSP_SKIP=Pular
+HSP_STOP=Parar
+HSP_BAD_HOUR=Hora inválida: use 15, 15:30 ou 15,5.
+HSP_SKIPPING=avançando até {0} a {1}x...
+HSP_SPEED=Velocidade:
+HSP_CURRENT_SPEED=agora: {0}x
+HSP_TIME_HINT=Pular acelera até a hora, como o "pular a noite" do jogo, e nada é perdido. Velocidades altas podem pesar. Para congelar o relógio, use a pausa do jogo: ela já deixa construir e selecionar.
+HSP_AUTOPAUSE=Pausa automática
+HSP_PAUSE_COLLAPSE=Quando um paciente entrar em colapso
+HSP_PAUSE_DEATH=Quando um paciente morrer
+HSP_PAUSE_UNTREATED=Quando um paciente for embora sem tratamento
+HSP_EVENT_COLLAPSE=Pausado: {0} entrou em colapso ({1}).
+HSP_EVENT_DEATH=Pausado: {0} morreu ({1}).
+HSP_EVENT_UNTREATED=Pausado: {0} foi embora sem tratamento ({1}).
+HSP_CENTER=Centralizar
+HSP_FLOOR=andar {0}
+HSP_REPUTATION=Reputação e convênios
+HSP_LOCK_PRESTIGE=Travar prestígio:
+HSP_STARS={0} estrelas
+HSP_CURRENT_PRESTIGE=Prestígio agora: {0}
+HSP_PRESTIGE_HINT=O jogo recalcula o prestígio o tempo todo, então só travar faz efeito: aplicar uma vez seria desfeito na próxima atualização.
+HSP_UNLOCK_INSURANCE=Desbloquear todos os convênios
+HSP_LOCKED_COUNT={0} bloqueado(s)
+HSP_NOTHING_LOCKED=Todos os convênios já estão disponíveis.
+HSP_UNLOCKED={0} convênio(s) desbloqueado(s). Assine na tela de convênios.
+HSP_COMPANY_OBJECTIVES=Concluir objetivo atual de cada convênio
+HSP_NO_COMPANY_OBJECTIVE=Nenhum convênio contratado com objetivo pendente.
+HSP_COMPANY_DONE={0} objetivo(s) de convênio concluído(s); recompensas aplicadas.
+HSP_MISSION=Objetivo de missão ou desafio
+HSP_NO_OBJECTIVE=Sem objetivo pendente (no sandbox não há objetivos).
+HSP_OBJECTIVE=Atual: {0} ({1}%)
+HSP_COMPLETE_OBJECTIVE=Concluir objetivo atual
+HSP_OBJECTIVE_DONE=Objetivo concluído: {0}
