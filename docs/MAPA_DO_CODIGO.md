@@ -237,3 +237,142 @@ Coisas que só apareceram ao escrever e testar o mod (versão 1.0.0):
 - **Velocidade:** `GetSpeedModifier` tem cinco implementações independentes (nenhuma chama a base).
 - **Oficina:** o menu do jogo publica a pasta `StreamingAssets\Addons\<pasta>` (precisa de
   `Database\ModAddon.xml` e `preview.png`) e grava ali o `steam_workshop_id.txt`.
+
+## 13. Sistemas da v1.1
+
+Levantamento feito antes da v1.1 (mesma build do jogo, 10/11/2026).
+
+### 13.1 Desgaste de equipamento — existe no código, mas nunca é acionado
+`TileObject.m_state.m_wear` (0–100), `ReduceDurability(float)` aumenta, `NeedsMaintenance()` a partir
+de 50% de `GameDBObject.Durability`, `IsBroken()` em 100%, e o zelador conserta com `Repair()`
+(`BehaviorJanitor`, ~347). Só objetos com `RequiresMaintenance` no banco. **Ninguém chama
+`ReduceDurability`** (nem o jogo nem os mods instalados): na prática nada se desgasta, então o
+cheat "equipamentos sem desgaste" não teria efeito.
+
+### 13.2 Funcionários: satisfação, aumento e demissão
+Satisfação = `MoodComponent.UpdateTotalSatisfaction()`: 50 + soma dos `GameDBSatisfactionModifier`
+em `Mood.m_satisfactionModifiers`; lida por `GetTotalSatisfaction()`. Efeito real: eficiência
+(`EmployeeComponent.GetEfficiencyPercent`: satisfação × 0,5 + 50 %) e médias do departamento.
+**Não existem pedidos de aumento nem demissões espontâneas** (só "demitido" pelo jogador,
+`NOTIF_CHARACTER_FIRED`). O cheat 15 não se aplica.
+
+### 13.3 Prestígio / estrelas
+`DailyStatistics.m_reputation` (0–1; estrelas = × 5). Por departamento em
+`m_todaysStatistics.Calculate()` (pacientes, equipe, mortes, com os pesos `PrestigeModifier*` do
+departamento); no hospital, em `Hospital.UpdateCurrentStatistics()`: média dos departamentos que
+funcionam + `GetEventReputationModifier()`×0,1 + `GetBudgetReputationModifier()`×0,1 +
+`GetInsuranceReputationModifier()`. O dia anterior (`m_statisticsHistory`) dá o bônus de pagamento
+e de pacientes (`GetPrestige*LastDay`). Os convênios exigem `m_reputation` por departamento.
+Para definir/travar: Postfix em `UpdateCurrentStatistics` (o Runtime Optimizer altera esse
+método, mas Postfix roda de qualquer jeito).
+
+### 13.4 Convênios
+`InsuranceCompany`: requisitos em `m_requirementsPassed` (todos `true` = disponível, `IsAvailable()`),
+contrato em `m_isContracted`/`SetContracted`. Objetivos sequenciais
+(`m_objectivesPassed`, `m_activeObjective`, `CheckObjectives`) com recompensa em `ProcessReward`:
+dinheiro (`MONEY_GRANT`, `Pay(..., INSURANCE_OBJECTIVES)`), salas, departamentos, mais pacientes,
+ambulâncias, internos, bônus de prestígio por N dias (`m_prestigeBonusPercent/DaysLeft`) etc.
+**Não há bônus diário/mensal recorrente**: "pagar bônus" = concluir o objetivo atual de cada
+convênio e receber a recompensa. Tudo vem do banco (`GameDBInsuranceCompany`), então os
+convênios do Additional Insurance Companies entram sozinhos.
+
+### 13.5 Objetivos de missão/desafio
+`GlobalScriptManager.GetInstance()`: scripts com `m_stateData.m_objectives`
+(`GlobalScriptObjective`, abstrato: `IsCompleted()`, `GetProgressPercent()`, `GetText()`; 10 tipos
+`Objective*`). `GetTotalObjectiveCount()`/`GetObjective(i)`; `HasCampaignScript()`,
+`HasLevelScript()`. No sandbox não há objetivos (contagem 0). Concluir por código: Postfix em
+`IsCompleted()` dos 10 tipos devolvendo `true` para o objetivo escolhido; o script da fase avança.
+
+### 13.6 Hora e velocidade
+- Relógio: `DayTime.m_persistentData.m_currentTimeHours` (0–24), avança em
+  `DayTime.MultiUpdate(updateCount, deltaTime)`; turnos e abertura/fechamento disparam ao cruzar
+  as horas (`OnHospitalOpenForPatients`, `OnHospitalCloseForDayShift`...).
+- Velocidade: `GameTimeController.TimeMultiplier` (0 = pausa; botões 1/4/10). Aceita qualquer
+  inteiro; o próprio jogo usa **25** no modo `LOCKED`.
+- "Pular a noite" do jogo (`SkipUntilMorning`) **não pula**: entra em `LOCKED` (25x) até o turno
+  do dia, processando tudo. **Pular para hora** fará o mesmo (avanço rápido até a hora), porque
+  saltar direto perderia as janelas de chegada (0,1 h) e embaralharia turnos.
+- **Congelar relógio é redundante**: a pausa nativa não bloqueia construção, câmera nem seleção
+  (nada nesses sistemas consulta `TimeMultiplier`).
+- Câmera: `CameraController.ForceTo(Vector2f, floorIndex)` centraliza (o jogo usa em 13 lugares).
+- Eventos para pausa automática: colapso (`PatientState.Collapsing`), morte
+  (`BehaviorPatient.Die` e `HospitalizationComponent.Die`), saída sem tratamento
+  (`m_untreatedPatients++` em 4 pontos do `BehaviorPatient`).
+
+### 13.7 Sujeira e sangue
+Só nascem no `WalkComponent`: sangue em `AddBlood(Vector2i, bool forceBlood)` (paciente com
+`GetBleedingLevel() > 0`) e sujeira somando `Behavior.GetFeetPerkModifier()` em `Tile.m_dirtLevel`
+enquanto anda. "Sem sujeira" = Prefix pulando `AddBlood` + Postfix zerando `GetFeetPerkModifier`.
+Os zeladores não são tocados (só não acham o que limpar); desligou, volta ao normal.
+
+### 13.8 DLC Hospital Services
+**Não existe estoque** na farmácia nem na loja de presentes (cheat 25 não se aplica). Preços:
+- loja de presentes: tweakable `TWEAKABLE_GIFT_SHOP_GIFT_PRICE` (lido a cada venda,
+  `DLCProcedureScriptGiftShop`);
+- farmácia: `ProcedureComponent.GetReceiptPillsPrice()` (`DLCProcedureScriptPharmacy`);
+- comida: US$ 5 fixos em `ProcedureScriptNeedHunger` com `PaymentCategory.FOOD`.
+As vendas da loja e da farmácia entram no departamento `DLC_DPT_ADMINISTRATIVE`.
+
+### 13.9 DLC Infectious Diseases
+Não há contágio paciente a paciente: há **surto**. Paciente infeccioso (`BiohazardStretchers` na
+doença) internado fora de departamento de infectologia (`IsAtNonInfectiousDepartment`) por mais
+que `TWEAKABLE_INFECTIOUS_PATIENT_OUTBREAK_HOURS` dispara o evento mundial
+`DLC_WORLD_EVENT_DISEASE_OUTBREAK` (`WorldEventManager.StartGlobalEvent`), que infecta uma
+porcentagem da equipe (`Hospital.InfectHospitalStaff`, modificador `DLC_INFECTED`) e exige roupa de
+risco biológico. "Desligar contágio" = Prefix bloqueando esse evento quando vem de paciente;
+"forçar surto" = chamar o `StartGlobalEvent` como o jogo faz.
+
+### 13.10 Detectar DLC instalada
+Pela presença de um tweakable que só o XML da DLC cria (o jogo faz assim em
+`SelectDepartmentIconPanelController.IsDLCInstalled`):
+`Database.Instance.GetEntry<GameDBTweakableInt>(id) != null`.
+
+| DLC | Tweakable |
+|---|---|
+| Hospital Services | `DLC_ADMIN_PATHOLOGY_ENABLED`, `DLC_VISITORS_ENABLED` |
+| Infectious Diseases | `DLC_INFECTIOUS_DISEASES_ENABLED` |
+| Traumatology | `DLC_TRAUMATOLOGY_ENABLED` |
+| Doctor Mode | `DLC_DOC_MODE_MODE_ENABLED` |
+
+### 13.11 Outros sistemas pedidos na v1.1
+- **Empréstimos**: `Budget.m_loan` (passos de 20.000, teto 500.000; `IncreaseLoan`/`DecreaseLoan`).
+  Juros de 1% ao dia em `Hospital.OnDayStart` via `Spend(m_loan / 100, LOAN_INTEREST)`.
+- **Custos**: `ExpenseCategory` = BUILDING, HIRING_AGENCY, LOAN_INTEREST, AMBULANCES (inclui a
+  manutenção das ambulâncias), PENALTIES, EVENTS, WAGES, TRAINING. Salários são o `WAGES` pago em
+  `Department.PayWages`: **o multiplicador de salários é o mesmo que o de custos na categoria
+  WAGES**, por isso os dois viram um só. Não há manutenção de equipamento à parte.
+- **Desbloquear tudo**: o sandbox já tem (`m_hospitalConfiguration.m_unlockAll`); ao iniciar, o
+  jogo chama `Department.Unlock()`/`UnlockHospitalization()` de cada departamento,
+  `InsuranceManager.m_state.DEBUG_UnlockRooms()` e `m_ambulancesUnlocked = true`. Objetos
+  seguem as salas.
+- **Abas**: 10 botões cabem sem mudança (de −231 a +39 no cabeçalho de 536). Ícones novos:
+  Hospital 26/25 (cruz), Depuração 30/29 (engrenagens), DLCs glifo 42 (caixa) sobre o quadrado vazio.
+
+### 13.12 Resumo por cheat da v1.1
+
+| # | Cheat | Situação |
+|---|---|---|
+| 1 | Pular para hora | Avanço rápido até a hora (como o "pular a noite" do jogo) |
+| 2 | Congelar relógio | **Redundante**: a pausa nativa já deixa construir e selecionar |
+| 3 | 20x e 50x | Sim (`TimeMultiplier` aceita) |
+| 4 | Pausa automática | Sim, com botão de centralizar (`ForceTo`) |
+| 5 | Prestígio | Sim (Postfix em `UpdateCurrentStatistics`) |
+| 6 | Desbloquear convênios | Sim (requisitos cumpridos; assinar continua com o jogador) |
+| 7 | Pagar bônus | Vira "concluir objetivo atual de cada convênio" (não há bônus recorrente) |
+| 8 | Concluir objetivo | Sim em missão/desafio; desativado no sandbox |
+| 9–13 | Pacientes | Sim |
+| 14 | Moral no máximo | Sim |
+| 15 | Sem aumento/demissão | **Não existe no jogo** |
+| 16 | Multiplicador de salários | Junta com o 20 (categoria WAGES) |
+| 17–18 | Clonar, promover | Sim |
+| 19 | Empréstimos | Sim (pagar, perdoar, juros zero) |
+| 20 | Multiplicador de custos | Sim, por `ExpenseCategory` |
+| 21 | Saldo do dia | Sim (`DailyStatistics` por departamento) |
+| 22 | Desbloquear objetos | Sim (o mesmo do `m_unlockAll` do sandbox) |
+| 23 | Sem sujeira | Sim |
+| 24 | Sem desgaste | **Sem efeito**: o desgaste nunca é acionado no jogo |
+| 25 | Estoque infinito | **Não existe estoque** |
+| 26 | Multiplicador de vendas | Sim (loja, farmácia e comida) |
+| 27 | Desligar contágio | Sim (bloqueia o surto disparado por paciente) |
+| 28 | Forçar surto | Sim |
+| 29–33 | Depuração | Sim |
