@@ -2,7 +2,7 @@
 # Formato: CHAVE=Texto. Linhas com # são comentários. \n quebra a linha.
 
 BUTTON_LABEL=CHEATS
-BUTTON_TOOLTIP=Abrir os cheats (F9)
+BUTTON_TOOLTIP=Cheats
 WINDOW_TITLE=Cheats
 
 TAB_UNSTUCK=Destravar
@@ -100,3 +100,82 @@ UNS_DONE={0} destravado(a).
 UNS_DISCHARGED=Alta dada a {0}.
 UNS_CANCELLED={0} procedimento(s) cancelado(s) de {1}.
 UNS_ROOM_DONE=Sala resetada: {0} procedimento(s) interrompido(s), {1} reserva(s) solta(s).
+
+# Aba Equipe
+STF_SELECTED=Funcionário selecionado
+STF_NOBODY=Nenhum: clique num funcionário no mapa.
+STF_WHO={0} ({1}, nível {2})
+STF_HIDDEN= (oculto)
+STF_REMOVE=Remover
+STF_NO_PERKS=Sem traços.
+STF_ADD_PERK=Adicionar
+STF_TRAIN_ONE=Treinar ao máximo
+STF_TRAIN_DEPT=Treinar o departamento
+STF_TRAINED={0} no nível e habilidades máximos.
+STF_TRAINED_DEPT={0} funcionário(s) de {1} treinados ao máximo.
+STF_SELECT_STAFF=Selecione um funcionário no mapa primeiro.
+STF_AGENCY=Agência
+STF_FREE_AGENCY=Trocar candidatos e revelar traços de graça
+STF_HIRING=Contratação personalizada
+STF_DEPARTMENT=Departamento ativo: {0}
+STF_NO_DEPARTMENT=Escolha um departamento na barra de departamentos.
+STF_ROLE=Cargo:
+STF_LEVEL=Nível:
+STF_SHIFT=Turno:
+STF_DAY=Dia
+STF_NIGHT=Noite
+STF_EXTRA_PERKS=Traços extras: {0}
+STF_NONE=nenhum
+STF_CLEAR=Limpar
+STF_NO_NEGATIVE=Tirar os traços negativos do candidato
+STF_HIRE=Contratar
+STF_HIRED={0} contratado(a); está a caminho do hospital.
+STF_NO_CANDIDATE=A agência não tem candidato desse cargo neste departamento.
+ROLE_CharacterDoctor=Médico(a)
+ROLE_CharacterDoctorWithInterns=Médico(a) com residentes
+ROLE_CharacterSurgeon=Cirurgião(ã)
+ROLE_CharacterAnesteziologist=Anestesiologista
+ROLE_CharacterAdvancedDiagnoses=Médico(a) de diagnóstico avançado
+ROLE_CharacterNurse=Enfermeiro(a)
+ROLE_CharacterReceptionist=Recepcionista
+ROLE_CharacterSurgeryNurse=Enfermeiro(a) cirúrgico(a)
+ROLE_CharacterSpecialistNurse=Enfermeiro(a) especialista
+ROLE_CharacterTechnologist=Técnico(a) de laboratório
+ROLE_CharacterUSGTechnologist=Técnico(a) de ultrassom
+ROLE_CharacterAdvancedBiochemist=Bioquímico(a)
+ROLE_CharacterNeurolog=Técnico(a) de neurologia
+ROLE_CharacterCardiolog=Técnico(a) de cardiologia
+ROLE_CharacterRadiolog=Técnico(a) de radiologia
+ROLE_CharacterPharmacologist=Farmacêutico(a)
+ROLE_CharacterJanitor=Zelador(a)
+ROLE_CharacterVendorJanitor=Vendedor(a)
+ROLE_CharacterManagerJanitor=Gerente de zeladoria
+
+# Aba Construção
+BLD_SECTION=Custo
+BLD_FREE=Construção grátis (vale mesmo com saldo negativo)
+BLD_FREE_HINT=Usa a construção livre do sandbox. Não fica gravada no save: ao salvar, o jogo grava o valor original do hospital.
+BLD_INSTANT=Construção instantânea
+BLD_INSTANT_HINT=O Project Hospital já constrói na hora: não existe tempo de obra no jogo, então não há o que acelerar.
+
+# Aba Diagnóstico
+DIA_REVEAL=Revelar diagnóstico
+DIA_SELECT_PATIENT=Selecione um paciente no mapa.
+DIA_REAL=Doença real: {0}
+DIA_DEPARTMENT=Departamento: {0}
+DIA_ALREADY_KNOWN=a equipe já chegou a esse diagnóstico
+DIA_NOT_KNOWN=ainda não diagnosticado pela equipe
+DIA_INSTANT=Resultado de exame instantâneo
+DIA_INSTANT_SWITCH=Laboratório e exames de imagem quase na hora
+DIA_INSTANT_HINT=O teste na máquina do laboratório termina na hora; raio-X, tomografia, ressonância e coletas levam um décimo do tempo. O transporte da amostra continua normal.
+
+# Aba Necessidades
+NDS_FREEZE=Congelar necessidades
+NDS_FREEZE_STAFF=Equipe
+NDS_FREEZE_PATIENTS=Pacientes
+NDS_SPEED=Velocidade de caminhada
+NDS_SPEED_LABEL=Velocidade:
+NDS_SPEED_STAFF=Aplicar à equipe
+NDS_SPEED_PATIENTS=Aplicar aos pacientes
+NDS_SPEED_HINT=Independente da velocidade do jogo. Correr (emergência) não muda.
+NDS_FREEZE_HINT=Sem fome, bexiga nem cansaço.

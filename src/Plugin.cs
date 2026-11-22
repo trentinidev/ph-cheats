@@ -47,6 +47,10 @@ namespace TrentiniCheats
             Cheats.Patience.Bind(Config);
             Cheats.NoDeaths.Bind(Config);
             Cheats.Unstuck.Bind(Config);
+            Cheats.StaffCheats.Bind(Config);
+            Cheats.BuildingCheats.Bind(Config);
+            Cheats.DiagnosisCheats.Bind(Config);
+            Cheats.NeedsCheats.Bind(Config);
 
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
             Log.LogInfo($"{Name} {BuildInfo.Version} carregado.");
@@ -59,6 +63,8 @@ namespace TrentiniCheats
             Cheats.PaymentMultiplier.Tick();
             Cheats.Patience.Tick();
             Cheats.PatientSpawner.Tick();
+            Cheats.BuildingCheats.Tick();
+            Cheats.NeedsCheats.Tick();
             if (!ToggleKey.Value.IsDown() || MainPanelController.sm_instance == null || IsTyping())
             {
                 return;

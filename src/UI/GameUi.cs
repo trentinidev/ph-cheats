@@ -57,6 +57,55 @@ namespace TrentiniCheats.UI
             return _whiteGlyph;
         }
 
+        private static Sprite _cheatsIcon;
+        private static bool _cheatsIconTried;
+
+        /// <summary>Ícone da varinha (assets\cheats-icon-64.png), carregado uma vez só; null se faltar.</summary>
+        public static Sprite CheatsIcon()
+        {
+            if (!_cheatsIconTried)
+            {
+                _cheatsIconTried = true;
+                _cheatsIcon = LoadPluginSprite(Path.Combine("assets", "cheats-icon-64.png"));
+            }
+            return _cheatsIcon;
+        }
+
+        /// <summary>
+        /// Carrega um PNG da pasta do plugin (ex.: assets\cheats-icon-64.png) como Sprite.
+        /// Arquivo ausente ou inválido: avisa no log e devolve null, para o chamador usar o plano B.
+        /// </summary>
+        public static Sprite LoadPluginSprite(string relativePath)
+        {
+            string path = Path.Combine(Plugin.PluginDir, relativePath);
+            try
+            {
+                if (!File.Exists(path))
+                {
+                    Plugin.Log.LogWarning("Ícone não encontrado: " + path);
+                    return null;
+                }
+                var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false)
+                {
+                    name = "TrentiniCheats." + Path.GetFileNameWithoutExtension(path),
+                    filterMode = FilterMode.Bilinear,
+                    wrapMode = TextureWrapMode.Clamp,
+                };
+                if (!texture.LoadImage(File.ReadAllBytes(path), true))
+                {
+                    Plugin.Log.LogWarning("PNG inválido: " + path);
+                    UnityEngine.Object.Destroy(texture);
+                    return null;
+                }
+                return Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            }
+            catch (Exception e)
+            {
+                Plugin.Log.LogWarning("Falha ao carregar o ícone " + path + ": " + e.Message);
+                return null;
+            }
+        }
+
         private static Sprite _pill;
         private static Sprite _knob;
 

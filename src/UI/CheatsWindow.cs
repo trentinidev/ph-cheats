@@ -35,12 +35,12 @@ namespace TrentiniCheats.UI
         private static readonly Tab[] Tabs =
         {
             new Tab { TitleKey = "TAB_UNSTUCK", Stage = 4, Builder = Pages.UnstuckPage.Build, IconInactive = 34, IconActive = 33 },
-            new Tab { TitleKey = "TAB_STAFF", Stage = 5, IconInactive = 241, IconActive = 242 },
+            new Tab { TitleKey = "TAB_STAFF", Stage = 5, Builder = Pages.StaffPage.Build, IconInactive = 241, IconActive = 242 },
             new Tab { TitleKey = "TAB_PATIENTS", Stage = 3, Builder = Pages.PatientsPage.Build, Glyph = 184 },
             new Tab { TitleKey = "TAB_ECONOMY", Stage = 2, Builder = Pages.EconomyPage.Build, IconInactive = 228, IconActive = 229 },
-            new Tab { TitleKey = "TAB_BUILDING", Stage = 5, IconInactive = 28, IconActive = 27 },
-            new Tab { TitleKey = "TAB_DIAGNOSIS", Stage = 5, IconInactive = 273, IconActive = 272 },
-            new Tab { TitleKey = "TAB_NEEDS", Stage = 5, Glyph = 639 },
+            new Tab { TitleKey = "TAB_BUILDING", Stage = 5, Builder = Pages.BuildingPage.Build, IconInactive = 28, IconActive = 27 },
+            new Tab { TitleKey = "TAB_DIAGNOSIS", Stage = 5, Builder = Pages.DiagnosisPage.Build, IconInactive = 273, IconActive = 272 },
+            new Tab { TitleKey = "TAB_NEEDS", Stage = 5, Builder = Pages.NeedsPage.Build, Glyph = 639 },
         };
 
         private static GameObject _root;
@@ -171,8 +171,7 @@ namespace TrentiniCheats.UI
 
             // Cabeçalho.
             _title.text = Strings.Get("WINDOW_TITLE");
-            var headerIconButton = headerIcon != null ? headerIcon.GetComponentInChildren<IconButtonController>(true) : null;
-            headerIconButton?.SetIcon(HeaderIcon);
+            SetHeaderIcon(headerIcon);
             closeButton.GetComponent<IconButtonController>().SetOnClickedDelegate(() =>
             {
                 _root.SetActive(false);
@@ -195,6 +194,45 @@ namespace TrentiniCheats.UI
             var rootRect = (RectTransform)root;
             rootRect.sizeDelta = new Vector2(rootRect.sizeDelta.x, ContentHeight + 155f);
             _content.anchoredPosition = new Vector2(0f, -ContentHeight / 2f - 165f);
+        }
+
+        /// <summary>
+        /// Ícone grande do cabeçalho: a varinha do botão CHEATS. Na janela original ele é um botão
+        /// ("Selecionar departamento"); aqui vira só imagem, sem clique nem tooltip.
+        /// </summary>
+        private static void SetHeaderIcon(GameObject headerIcon)
+        {
+            if (headerIcon == null)
+            {
+                return;
+            }
+            IconButtonController button = headerIcon.GetComponentInChildren<IconButtonController>(true);
+            Image image = button != null ? button.GetComponent<Image>() : headerIcon.GetComponentInChildren<Image>(true);
+            Sprite wand = GameUi.CheatsIcon();
+            if (button != null)
+            {
+                UnityEngine.Object.DestroyImmediate(button);
+                Button unityButton = image != null ? image.GetComponent<Button>() : null;
+                if (unityButton != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(unityButton);
+                }
+            }
+            if (image == null)
+            {
+                return;
+            }
+            image.raycastTarget = false;
+            if (wand != null)
+            {
+                image.sprite = wand;
+                image.preserveAspect = true;
+                image.color = Color.white;
+            }
+            else
+            {
+                image.sprite = GameUi.Icon(HeaderIcon);
+            }
         }
 
         /// <summary>

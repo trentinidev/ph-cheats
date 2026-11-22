@@ -53,7 +53,6 @@ namespace TrentiniCheats.UI
             // Ancorado na borda direita do MainPanel, na mesma altura dos outros botões.
             rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
             rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(Width, template.sizeDelta.y);
             rect.anchoredPosition = new Vector2(-RightOffset, template.anchoredPosition.y);
             var layout = button.GetComponent<LayoutElement>() ?? button.AddComponent<LayoutElement>();
             layout.ignoreLayout = true;
@@ -64,8 +63,22 @@ namespace TrentiniCheats.UI
             icon.SetTextLocID(Strings.Get("BUTTON_TOOLTIP"), directText: true);
             icon.SetOnClickedDelegate(CheatsWindow.Toggle);
 
-            // Fundo: o quadrado de botão do jogo (ícone 1024), fatiado para esticar na largura.
+            // Ícone próprio (varinha), do tamanho dos botões da barra. Sem o PNG, cai no botão de texto.
+            Sprite sprite = GameUi.CheatsIcon();
             Image background = button.GetComponent<Image>();
+            if (sprite != null)
+            {
+                rect.sizeDelta = template.sizeDelta;
+                background.sprite = sprite;
+                background.type = Image.Type.Simple;
+                background.preserveAspect = true;
+                background.color = Color.white;
+                GameUi.Dump("Botão CHEATS", button.transform, 2);
+                return;
+            }
+
+            // Plano B: o quadrado de botão do jogo (ícone 1024), fatiado e esticado, com o texto CHEATS.
+            rect.sizeDelta = new Vector2(Width, template.sizeDelta.y);
             background.sprite = GameUi.SlicedButton();
             background.type = Image.Type.Sliced;
             background.preserveAspect = false;

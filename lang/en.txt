@@ -2,7 +2,7 @@
 # Format: KEY=Text. Lines starting with # are comments. \n breaks the line.
 
 BUTTON_LABEL=CHEATS
-BUTTON_TOOLTIP=Open the cheats (F9)
+BUTTON_TOOLTIP=Cheats
 WINDOW_TITLE=Cheats
 
 TAB_UNSTUCK=Unstuck
@@ -100,3 +100,82 @@ UNS_DONE={0} unstuck.
 UNS_DISCHARGED={0} discharged.
 UNS_CANCELLED={0} procedure(s) cancelled for {1}.
 UNS_ROOM_DONE=Room reset: {0} procedure(s) stopped, {1} reservation(s) released.
+
+# Staff tab
+STF_SELECTED=Selected staff member
+STF_NOBODY=None: click a staff member on the map.
+STF_WHO={0} ({1}, level {2})
+STF_HIDDEN= (hidden)
+STF_REMOVE=Remove
+STF_NO_PERKS=No traits.
+STF_ADD_PERK=Add
+STF_TRAIN_ONE=Max training
+STF_TRAIN_DEPT=Train the department
+STF_TRAINED={0} at max level and skills.
+STF_TRAINED_DEPT={0} staff member(s) of {1} fully trained.
+STF_SELECT_STAFF=Select a staff member on the map first.
+STF_AGENCY=Agency
+STF_FREE_AGENCY=Free candidate refresh and trait reveal
+STF_HIRING=Custom hiring
+STF_DEPARTMENT=Active department: {0}
+STF_NO_DEPARTMENT=Pick a department in the department bar.
+STF_ROLE=Role:
+STF_LEVEL=Level:
+STF_SHIFT=Shift:
+STF_DAY=Day
+STF_NIGHT=Night
+STF_EXTRA_PERKS=Extra traits: {0}
+STF_NONE=none
+STF_CLEAR=Clear
+STF_NO_NEGATIVE=Remove the candidate's negative traits
+STF_HIRE=Hire
+STF_HIRED={0} hired; on the way to the hospital.
+STF_NO_CANDIDATE=The agency has no candidate for this role in this department.
+ROLE_CharacterDoctor=Doctor
+ROLE_CharacterDoctorWithInterns=Doctor with interns
+ROLE_CharacterSurgeon=Surgeon
+ROLE_CharacterAnesteziologist=Anesthesiologist
+ROLE_CharacterAdvancedDiagnoses=Advanced diagnostics doctor
+ROLE_CharacterNurse=Nurse
+ROLE_CharacterReceptionist=Receptionist
+ROLE_CharacterSurgeryNurse=Surgery nurse
+ROLE_CharacterSpecialistNurse=Specialist nurse
+ROLE_CharacterTechnologist=Lab technologist
+ROLE_CharacterUSGTechnologist=Ultrasound technologist
+ROLE_CharacterAdvancedBiochemist=Biochemist
+ROLE_CharacterNeurolog=Neurology technologist
+ROLE_CharacterCardiolog=Cardiology technologist
+ROLE_CharacterRadiolog=Radiology technologist
+ROLE_CharacterPharmacologist=Pharmacist
+ROLE_CharacterJanitor=Janitor
+ROLE_CharacterVendorJanitor=Vendor
+ROLE_CharacterManagerJanitor=Janitor manager
+
+# Building tab
+BLD_SECTION=Cost
+BLD_FREE=Free building (works even with a negative balance)
+BLD_FREE_HINT=Uses the sandbox free-building option. Not stored in the save: saving writes the hospital's original value.
+BLD_INSTANT=Instant building
+BLD_INSTANT_HINT=Project Hospital already builds instantly: there is no construction time in the game, so nothing to speed up.
+
+# Diagnosis tab
+DIA_REVEAL=Reveal diagnosis
+DIA_SELECT_PATIENT=Select a patient on the map.
+DIA_REAL=Real diagnosis: {0}
+DIA_DEPARTMENT=Department: {0}
+DIA_ALREADY_KNOWN=the staff already reached this diagnosis
+DIA_NOT_KNOWN=not diagnosed by the staff yet
+DIA_INSTANT=Instant exam results
+DIA_INSTANT_SWITCH=Lab and imaging exams almost instantly
+DIA_INSTANT_HINT=The lab machine test finishes at once; X-ray, CT, MRI and sampling take a tenth of the time. Sample transport stays normal.
+
+# Needs tab
+NDS_FREEZE=Freeze needs
+NDS_FREEZE_STAFF=Staff
+NDS_FREEZE_PATIENTS=Patients
+NDS_SPEED=Walking speed
+NDS_SPEED_LABEL=Speed:
+NDS_SPEED_STAFF=Apply to staff
+NDS_SPEED_PATIENTS=Apply to patients
+NDS_SPEED_HINT=Independent of game speed. Running (emergencies) is unchanged.
+NDS_FREEZE_HINT=No hunger, bladder or tiredness.

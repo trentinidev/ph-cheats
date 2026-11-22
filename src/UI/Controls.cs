@@ -42,6 +42,12 @@ namespace TrentiniCheats.UI
             Text text = GameUi.CreateText("Title", bar, Font, 19, FontStyle.Bold, Color.white, TextAnchor.MiddleLeft);
             GameUi.Stretch(text.rectTransform);
             text.rectTransform.offsetMin = new Vector2(12f, 0f);
+            text.rectTransform.offsetMax = new Vector2(-8f, 0f);
+            // Título comprido não pode vazar da faixa: diminui a fonte até caber numa linha.
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 12;
+            text.resizeTextMaxSize = 19;
             text.text = title;
         }
 
@@ -233,6 +239,52 @@ namespace TrentiniCheats.UI
             });
             rect.gameObject.SetActive(true);
             return slider;
+        }
+
+        /// <summary>
+        /// Seletor "◀ texto ▶" para listas que mudam (cargos, traços). A lista é lida de novo a
+        /// cada clique, então pode depender do que está selecionado no jogo.
+        /// </summary>
+        public sealed class Selector
+        {
+            private readonly Func<int> _count;
+            private readonly Func<int, string> _label;
+            private readonly Text _text;
+            public int Index;
+
+            public Selector(Transform parent, float width, Func<int> count, Func<int, string> label)
+            {
+                _count = count;
+                _label = label;
+                Button(parent, "<", 30f, () => Move(-1));
+                RectTransform box = GameUi.CreateRect("SelectorBox", parent);
+                box.gameObject.AddComponent<Image>().color = new Color(0.93f, 0.93f, 0.93f);
+                Size(box, width, 30f);
+                _text = GameUi.CreateText("Text", box, Font, 14, FontStyle.Normal, TextDark, TextAnchor.MiddleCenter);
+                GameUi.Stretch(_text.rectTransform, 3f);
+                _text.resizeTextForBestFit = true;
+                _text.resizeTextMinSize = 10;
+                _text.resizeTextMaxSize = 14;
+                Button(parent, ">", 30f, () => Move(1));
+                Refresh();
+            }
+
+            private void Move(int delta)
+            {
+                int count = _count();
+                Index = count == 0 ? 0 : ((Index + delta) % count + count) % count;
+                Refresh();
+            }
+
+            public void Refresh()
+            {
+                int count = _count();
+                if (Index >= count)
+                {
+                    Index = 0;
+                }
+                _text.text = count == 0 ? "—" : _label(Index);
+            }
         }
 
         /// <summary>Grupo de opções exclusivas; a escolhida fica escura, como a aba ativa.</summary>

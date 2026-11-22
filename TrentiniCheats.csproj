@@ -24,6 +24,7 @@
   <ItemGroup>
     <Compile Include="src\**\*.cs" />
     <None Include="lang\*.txt" CopyToOutputDirectory="PreserveNewest" LinkBase="lang" />
+    <None Include="assets\*.png" CopyToOutputDirectory="PreserveNewest" LinkBase="assets" />
   </ItemGroup>
 
   <ItemGroup>
@@ -41,6 +42,7 @@
     <Reference Include="UnityEngine.UIModule"><HintPath>$(GameManaged)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(GameManaged)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(GameManaged)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.InputModule"><HintPath>$(GameManaged)\UnityEngine.InputModule.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
@@ -62,9 +64,11 @@
   <Target Name="DeployToGame" AfterTargets="Build" Condition="Exists('$(GameDir)\BepInEx\plugins')">
     <ItemGroup>
       <_LangFiles Include="$(OutDir)lang\*.txt" />
+      <_AssetFiles Include="$(OutDir)assets\*.png" />
     </ItemGroup>
     <Copy SourceFiles="$(OutDir)$(AssemblyName).dll" DestinationFolder="$(PluginDir)" />
     <Copy SourceFiles="@(_LangFiles)" DestinationFolder="$(PluginDir)\lang" />
+    <Copy SourceFiles="@(_AssetFiles)" DestinationFolder="$(PluginDir)\assets" />
     <Message Importance="high" Text="Copiado para $(PluginDir)" />
   </Target>
 
