@@ -33,13 +33,15 @@ namespace TrentiniCheats
             Log = Logger;
             PluginDir = Path.GetDirectoryName(Info.Location);
 
-            ToggleKey = Config.Bind("Interface", "Atalho", new KeyboardShortcut(KeyCode.F8),
-                "Tecla que abre e fecha a janela de cheats.");
+            ToggleKey = Config.Bind("Interface", "Atalho", new KeyboardShortcut(KeyCode.F9),
+                "Tecla que abre e fecha a janela de cheats. (F8 não: no jogo é o Modo Médico.)");
             Language = Config.Bind("Interface", "Idioma", "auto",
                 new ConfigDescription("auto = segue o idioma do jogo (ptbr ou en).",
                     new AcceptableValueList<string>("auto", "ptbr", "en")));
             DumpUi = Config.Bind("Depuracao", "DespejarInterface", false,
                 "Grava a hierarquia da barra inferior e da janela em BepInEx\\TrentiniCheats_ui.txt (diagnóstico).");
+
+            Cheats.PaymentMultiplier.Bind(Config);
 
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
             Log.LogInfo($"{Name} {BuildInfo.Version} carregado.");
@@ -48,6 +50,8 @@ namespace TrentiniCheats
         private void Update()
         {
             EnsureButton();
+            TextInputGuard.Tick();
+            Cheats.PaymentMultiplier.Tick();
             if (!ToggleKey.Value.IsDown() || MainPanelController.sm_instance == null || IsTyping())
             {
                 return;

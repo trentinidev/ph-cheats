@@ -57,6 +57,59 @@ namespace TrentiniCheats.UI
             return _whiteGlyph;
         }
 
+        private static Sprite _pill;
+        private static Sprite _knob;
+
+        /// <summary>Pílula branca (pintada de verde/vermelho pelo Image.color) do interruptor.</summary>
+        public static Sprite PillSprite()
+        {
+            if (_pill == null)
+            {
+                _pill = RoundedSprite("TrentiniCheats.Pill", 104, 52, 26f, 0f);
+            }
+            return _pill;
+        }
+
+        /// <summary>Bolinha branca com uma sombra leve na borda.</summary>
+        public static Sprite KnobSprite()
+        {
+            if (_knob == null)
+            {
+                _knob = RoundedSprite("TrentiniCheats.Knob", 48, 48, 24f, 0.18f);
+            }
+            return _knob;
+        }
+
+        /// <summary>Retângulo de cantos redondos com borda suavizada; shadow escurece o anel externo.</summary>
+        private static Sprite RoundedSprite(string name, int width, int height, float radius, float shadow)
+        {
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { name = name };
+            texture.wrapMode = TextureWrapMode.Clamp;
+            texture.filterMode = FilterMode.Bilinear;
+            var pixels = new Color[width * height];
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float px = x + 0.5f, py = y + 0.5f;
+                    float cx = Mathf.Clamp(px, radius, width - radius);
+                    float cy = Mathf.Clamp(py, radius, height - radius);
+                    float distance = Mathf.Sqrt((px - cx) * (px - cx) + (py - cy) * (py - cy));
+                    float alpha = Mathf.Clamp01(radius - distance + 0.5f);
+                    float shade = 1f;
+                    if (shadow > 0f)
+                    {
+                        // anel externo de ~4 px um pouco mais escuro, dá relevo à bolinha
+                        shade = 1f - shadow * Mathf.Clamp01((distance - (radius - 4f)) / 4f);
+                    }
+                    pixels[y * width + x] = new Color(shade, shade, shade, alpha);
+                }
+            }
+            texture.SetPixels(pixels);
+            texture.Apply(false, true);
+            return Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), 100f);
+        }
+
         public static RectTransform CreateRect(string name, Transform parent)
         {
             var go = new GameObject(name, typeof(RectTransform));

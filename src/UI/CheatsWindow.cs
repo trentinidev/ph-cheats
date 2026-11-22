@@ -14,6 +14,7 @@ namespace TrentiniCheats.UI
         private const string ObjectName = "TrentiniCheats.Window";
         private const int HeaderIcon = 494;
         private const float ContentHeight = 420f;
+        private const float BottomMargin = 28f;
         private static readonly Color InactiveBase = Color.white;
         private static readonly Color ActiveBase = new Color(0.33f, 0.33f, 0.33f);
 
@@ -21,6 +22,7 @@ namespace TrentiniCheats.UI
         {
             public string TitleKey;
             public int Stage;
+            public Action<RectTransform> Builder; // monta a página; null = aviso de etapa futura
             public int IconInactive; // par nativo claro/escuro...
             public int IconActive;
             public int Glyph = -1;   // ...ou glifo sobre o quadrado vazio (quando o jogo não tem o par)
@@ -35,7 +37,7 @@ namespace TrentiniCheats.UI
             new Tab { TitleKey = "TAB_UNSTUCK", Stage = 4, IconInactive = 34, IconActive = 33 },
             new Tab { TitleKey = "TAB_STAFF", Stage = 5, IconInactive = 241, IconActive = 242 },
             new Tab { TitleKey = "TAB_PATIENTS", Stage = 3, Glyph = 184 },
-            new Tab { TitleKey = "TAB_ECONOMY", Stage = 2, IconInactive = 228, IconActive = 229 },
+            new Tab { TitleKey = "TAB_ECONOMY", Stage = 2, Builder = Pages.EconomyPage.Build, IconInactive = 228, IconActive = 229 },
             new Tab { TitleKey = "TAB_BUILDING", Stage = 5, IconInactive = 28, IconActive = 27 },
             new Tab { TitleKey = "TAB_DIAGNOSIS", Stage = 5, IconInactive = 273, IconActive = 272 },
             new Tab { TitleKey = "TAB_NEEDS", Stage = 5, Glyph = 639 },
@@ -125,7 +127,7 @@ namespace TrentiniCheats.UI
             Vector2 anchorMin = contentTemplate.anchorMin, anchorMax = contentTemplate.anchorMax, pivot = contentTemplate.pivot;
             float contentWidth = contentTemplate.sizeDelta.x;
 
-            // SelectedSheet (m_textCurrentSheet) Ã© o tÃ­tulo grande; HospitalName Ã© a linha menor embaixo.
+            // SelectedSheet (m_textCurrentSheet) é o título grande; HospitalName é a linha menor embaixo.
             _title = hm.m_textCurrentSheet.GetComponent<Text>();
             _subtitle = hm.m_textHospitalName.GetComponent<Text>();
             _font = _title.font;
@@ -180,7 +182,7 @@ namespace TrentiniCheats.UI
             _content.sizeDelta = new Vector2(contentWidth, ContentHeight);
             foreach (Tab tab in Tabs)
             {
-                tab.Page = BuildPlaceholderPage(tab);
+                tab.Page = BuildPage(tab);
             }
 
             var rootRect = (RectTransform)root;
@@ -211,7 +213,7 @@ namespace TrentiniCheats.UI
             }
         }
 
-        /// <summary>Restos invisÃ­veis da janela original (setas de tutorial, painel de departamentos).</summary>
+        /// <summary>Restos invisíveis da janela original (setas de tutorial, painel de departamentos).</summary>
         private static void RemoveLeftovers(Transform root)
         {
             var doomed = new List<GameObject>();
@@ -276,16 +278,45 @@ namespace TrentiniCheats.UI
             }
         }
 
-        private static GameObject BuildPlaceholderPage(Tab tab)
+        private static GameObject BuildPage(Tab tab)
         {
-            RectTransform page = GameUi.CreateRect("Page." + tab.TitleKey, _content);
-            GameUi.Stretch(page);
-            Text text = GameUi.CreateText("Placeholder", page, _font, 18, FontStyle.Normal,
-                new Color(0.3f, 0.3f, 0.3f), TextAnchor.MiddleCenter);
-            GameUi.Stretch(text.rectTransform, 24f);
-            text.text = Strings.Format("PLACEHOLDER", tab.Stage);
+            Controls.Font = _font;
+            RectTransform page = Controls.Page("Page." + tab.TitleKey, _content);
+            if (tab.Builder != null)
+            {
+                try
+                {
+                    tab.Builder(page);
+                }
+                catch (Exception e)
+                {
+                    Plugin.Log.LogError("Falha ao montar a aba " + tab.TitleKey + ": " + e);
+                }
+            }
+            else
+            {
+                Text text = Controls.Label(Controls.Row(page, 120f), Strings.Format("PLACEHOLDER", tab.Stage), 18, FontStyle.Normal, -1f, Controls.TextMuted);
+                text.alignment = TextAnchor.MiddleCenter;
+            }
             page.gameObject.SetActive(false);
             return page.gameObject;
+        }
+
+        /// <summary>
+        /// Ajusta a altura da janela ao conteúdo da aba, com a mesma conta do jogo
+        /// (HospitalManagementPanelController.UpdateSize: altura + 155, conteúdo em −altura/2 − 165).
+        /// </summary>
+        private static void FitToPage(GameObject page)
+        {
+            var rect = (RectTransform)page.transform;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+            float height = Mathf.Max(LayoutUtility.GetPreferredHeight(rect), 140f);
+            _content.sizeDelta = new Vector2(_content.sizeDelta.x, height);
+            _content.anchoredPosition = new Vector2(0f, -height / 2f - 165f);
+            var rootRect = (RectTransform)_root.transform;
+            // +155 é a conta do jogo, mas ela deixa o conteúdo ~10 abaixo da borda; BottomMargin dá respiro.
+            rootRect.sizeDelta = new Vector2(rootRect.sizeDelta.x, height + 155f + BottomMargin);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
         }
 
         private static void SelectTab(int index)
@@ -307,6 +338,7 @@ namespace TrentiniCheats.UI
                 }
             }
             _subtitle.text = Strings.Get(Tabs[index].TitleKey);
+            FitToPage(Tabs[index].Page);
         }
     }
 }

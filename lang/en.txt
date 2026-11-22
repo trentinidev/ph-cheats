@@ -2,7 +2,7 @@
 # Format: KEY=Text. Lines starting with # are comments. \n breaks the line.
 
 BUTTON_LABEL=CHEATS
-BUTTON_TOOLTIP=Open the cheats (F8)
+BUTTON_TOOLTIP=Open the cheats (F9)
 WINDOW_TITLE=Cheats
 
 TAB_UNSTUCK=Unstuck
@@ -14,3 +14,21 @@ TAB_DIAGNOSIS=Diagnosis
 TAB_NEEDS=Needs
 
 PLACEHOLDER=The cheats for this tab arrive in Stage {0}.
+
+# Economy tab
+ECO_MONEY=Money
+ECO_BALANCE=Current balance: {0}
+ECO_ADD_LABEL=Add:
+ECO_ADD_BUTTON=Add
+ECO_SET_LABEL=Set balance:
+ECO_SET_BUTTON=Set
+ECO_HINT=A negative value in "Add" removes money.
+ECO_ADDED=Done: {0} to the balance.
+ECO_SET_DONE=Balance set to {0}.
+ECO_INVALID_NUMBER=Invalid value: numbers only (e.g. 50000 or -5000).
+ECO_PAYMENT=Patient payments
+ECO_PAYMENT_SWITCH=Use the mod's multiplier (overrides the XML value)
+ECO_MULTIPLIER_LABEL=Multiplier:
+ECO_VANILLA=Base game (vanilla): {0}
+ECO_XML=Set by XML mods: {0}
+ECO_EFFECTIVE=In effect now: {0}

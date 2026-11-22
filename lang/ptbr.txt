@@ -2,7 +2,7 @@
 # Formato: CHAVE=Texto. Linhas com # são comentários. \n quebra a linha.
 
 BUTTON_LABEL=CHEATS
-BUTTON_TOOLTIP=Abrir os cheats (F8)
+BUTTON_TOOLTIP=Abrir os cheats (F9)
 WINDOW_TITLE=Cheats
 
 TAB_UNSTUCK=Destravar
@@ -14,3 +14,21 @@ TAB_DIAGNOSIS=Diagnóstico
 TAB_NEEDS=Necessidades
 
 PLACEHOLDER=Os cheats desta aba chegam na Etapa {0}.
+
+# Aba Economia
+ECO_MONEY=Dinheiro
+ECO_BALANCE=Saldo atual: {0}
+ECO_ADD_LABEL=Adicionar:
+ECO_ADD_BUTTON=Adicionar
+ECO_SET_LABEL=Definir saldo:
+ECO_SET_BUTTON=Definir
+ECO_HINT=Valor negativo em "Adicionar" remove dinheiro.
+ECO_ADDED=Feito: {0} no saldo.
+ECO_SET_DONE=Saldo definido em {0}.
+ECO_INVALID_NUMBER=Valor inválido: use só números (ex.: 50000 ou -5000).
+ECO_PAYMENT=Pagamento dos pacientes
+ECO_PAYMENT_SWITCH=Usar o multiplicador do mod (ignora o valor dos XML)
+ECO_MULTIPLIER_LABEL=Multiplicador:
+ECO_VANILLA=Jogo base (vanilla): {0}
+ECO_XML=Definido pelos mods de XML: {0}
+ECO_EFFECTIVE=Em efeito agora: {0}

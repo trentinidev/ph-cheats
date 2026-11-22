@@ -26,6 +26,31 @@ namespace TrentiniCheats
             return key;
         }
 
+        private static System.Globalization.CultureInfo _culture;
+        private static string _cultureLanguage;
+
+        /// <summary>Formatação de números do idioma ativo: pt-BR usa 1.000.000 e 6,0.</summary>
+        public static System.Globalization.CultureInfo Culture
+        {
+            get
+            {
+                string language = ResolveLanguage();
+                if (_culture == null || _cultureLanguage != language)
+                {
+                    try
+                    {
+                        _culture = new System.Globalization.CultureInfo(language == "ptbr" ? "pt-BR" : "en-US");
+                    }
+                    catch (ArgumentException)
+                    {
+                        _culture = System.Globalization.CultureInfo.InvariantCulture;
+                    }
+                    _cultureLanguage = language;
+                }
+                return _culture;
+            }
+        }
+
         public static string Format(string key, params object[] args)
         {
             return string.Format(Get(key), args);

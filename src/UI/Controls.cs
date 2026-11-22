@@ -1,0 +1,297 @@
+using System;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace TrentiniCheats.UI
+{
+    /// <summary>
+    /// Controles da janela no estilo do jogo: cabeçalho de seção cinza-escuro, botões com o
+    /// quadrado do jogo, campo numérico e interruptor deslizante verde/vermelho.
+    /// Tudo empilhado com LayoutGroups: cada página é uma coluna, cada linha é uma fileira.
+    /// </summary>
+    internal static class Controls
+    {
+        public static readonly Color TextDark = new Color(0.25f, 0.25f, 0.25f);
+        public static readonly Color TextMuted = new Color(0.45f, 0.45f, 0.45f);
+        public static readonly Color HeaderGray = new Color(0.302f, 0.302f, 0.302f, 0.94f);
+
+        public static Font Font;
+
+        public static RectTransform Page(string name, Transform parent)
+        {
+            RectTransform page = GameUi.CreateRect(name, parent);
+            GameUi.Stretch(page);
+            var column = page.gameObject.AddComponent<VerticalLayoutGroup>();
+            column.padding = new RectOffset(12, 12, 4, 14);
+            column.spacing = 7f;
+            column.childAlignment = TextAnchor.UpperLeft;
+            column.childControlWidth = true;
+            column.childControlHeight = true;
+            column.childForceExpandWidth = true;
+            column.childForceExpandHeight = false;
+            return page;
+        }
+
+        /// <summary>Faixa cinza-escura com título branco, como "Pacientes" na janela de Estatísticas.</summary>
+        public static void Section(Transform page, string title)
+        {
+            RectTransform bar = GameUi.CreateRect("Section", page);
+            bar.gameObject.AddComponent<Image>().color = HeaderGray;
+            Size(bar, -1f, 34f);
+            Text text = GameUi.CreateText("Title", bar, Font, 19, FontStyle.Bold, Color.white, TextAnchor.MiddleLeft);
+            GameUi.Stretch(text.rectTransform);
+            text.rectTransform.offsetMin = new Vector2(12f, 0f);
+            text.text = title;
+        }
+
+        public static RectTransform Row(Transform page, float height = 30f)
+        {
+            RectTransform row = GameUi.CreateRect("Row", page);
+            var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 6f;
+            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = false;
+            Size(row, -1f, height);
+            return row;
+        }
+
+        public static Text Label(Transform parent, string text, int size = 15, FontStyle style = FontStyle.Normal, float width = -1f, Color? color = null)
+        {
+            Text label = GameUi.CreateText("Label", parent, Font, size, style, color ?? TextDark, TextAnchor.MiddleLeft);
+            label.text = text;
+            LayoutElement element = Size(label.rectTransform, width, -1f);
+            if (width < 0f)
+            {
+                element.flexibleWidth = 1f;
+            }
+            return label;
+        }
+
+        /// <summary>Botão com o quadrado do jogo esticado e texto escuro em negrito.</summary>
+        public static Button Button(Transform parent, string text, float width, Action onClick)
+        {
+            RectTransform rect = GameUi.CreateRect("Button", parent);
+            var image = rect.gameObject.AddComponent<Image>();
+            image.sprite = GameUi.SlicedButton();
+            image.type = Image.Type.Sliced;
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            ColorBlock colors = button.colors;
+            colors.highlightedColor = new Color(0.88f, 0.88f, 0.88f);
+            colors.pressedColor = new Color(0.7f, 0.7f, 0.7f);
+            button.colors = colors;
+            button.onClick.AddListener(() =>
+            {
+                PlayClick();
+                try
+                {
+                    onClick();
+                }
+                catch (Exception e)
+                {
+                    Plugin.Log.LogError("Falha no botão \"" + text + "\": " + e);
+                }
+            });
+            Size(rect, width, 30f);
+
+            Text label = GameUi.CreateText("Text", rect, Font, 14, FontStyle.Bold, TextDark, TextAnchor.MiddleCenter);
+            GameUi.Stretch(label.rectTransform);
+            label.text = text;
+            return button;
+        }
+
+        /// <summary>Campo de texto curto. Enquanto tem foco, o jogo ignora os atalhos de teclado.</summary>
+        public static InputField Field(Transform parent, float width, string placeholder, Action<string> onSubmit = null)
+        {
+            RectTransform rect = GameUi.CreateRect("Field", parent);
+            rect.gameObject.SetActive(false); // configura tudo antes do OnEnable do InputField
+            var background = rect.gameObject.AddComponent<Image>();
+            background.color = Color.white;
+            var outline = rect.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0.55f, 0.55f, 0.55f);
+            outline.effectDistance = new Vector2(1f, -1f);
+
+            Text text = GameUi.CreateText("Text", rect, Font, 15, FontStyle.Normal, TextDark, TextAnchor.MiddleLeft);
+            GameUi.Stretch(text.rectTransform);
+            text.rectTransform.offsetMin = new Vector2(7f, 0f);
+            text.rectTransform.offsetMax = new Vector2(-7f, 0f);
+            text.supportRichText = false;
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+
+            Text hint = GameUi.CreateText("Placeholder", rect, Font, 15, FontStyle.Italic, new Color(0.6f, 0.6f, 0.6f), TextAnchor.MiddleLeft);
+            GameUi.Stretch(hint.rectTransform);
+            hint.rectTransform.offsetMin = new Vector2(7f, 0f);
+            hint.text = placeholder;
+
+            var field = rect.gameObject.AddComponent<InputField>();
+            field.textComponent = text;
+            field.placeholder = hint;
+            field.targetGraphic = background;
+            field.characterLimit = 16;
+            field.lineType = InputField.LineType.SingleLine;
+            if (onSubmit != null)
+            {
+                field.onEndEdit.AddListener(value =>
+                {
+                    if (Input.GetKey(KeyCode.Return) || Input.GetKey(KeyCode.KeypadEnter))
+                    {
+                        onSubmit(value);
+                    }
+                });
+            }
+            TextInputGuard.Register(field);
+            LayoutElement element = Size(rect, width, 30f);
+            if (width < 0f)
+            {
+                element.flexibleWidth = 1f;
+                element.minWidth = 80f;
+            }
+            rect.gameObject.SetActive(true);
+            return field;
+        }
+
+        public static ToggleSwitch Switch(Transform parent, bool value, Action<bool> onChanged)
+        {
+            RectTransform rect = GameUi.CreateRect("Switch", parent);
+            Size(rect, 52f, 26f);
+            var track = rect.gameObject.AddComponent<Image>();
+            track.sprite = GameUi.PillSprite();
+
+            RectTransform knob = GameUi.CreateRect("Knob", rect);
+            knob.anchorMin = knob.anchorMax = new Vector2(0.5f, 0.5f);
+            knob.sizeDelta = new Vector2(22f, 22f);
+            var knobImage = knob.gameObject.AddComponent<Image>();
+            knobImage.sprite = GameUi.KnobSprite();
+            knobImage.raycastTarget = false;
+
+            var toggle = rect.gameObject.AddComponent<ToggleSwitch>();
+            toggle.Init(track, knob, value, onChanged);
+            return toggle;
+        }
+
+        public static LayoutElement Size(RectTransform rect, float width, float height)
+        {
+            var element = rect.gameObject.GetComponent<LayoutElement>() ?? rect.gameObject.AddComponent<LayoutElement>();
+            if (width >= 0f)
+            {
+                element.preferredWidth = width;
+                element.minWidth = width;
+            }
+            if (height >= 0f)
+            {
+                element.preferredHeight = height;
+                element.minHeight = height;
+            }
+            return element;
+        }
+
+        public static void PlayClick()
+        {
+            if (UISoundManager.sm_instance == null)
+            {
+                return;
+            }
+            MainPanelController main = MainPanelController.sm_instance;
+            var zoom = main != null && main.m_zoomInButton != null ? main.m_zoomInButton.GetComponent<IconButtonController>() : null;
+            if (zoom != null && !string.IsNullOrEmpty(zoom.m_soundEventDatabaseID))
+            {
+                UISoundManager.sm_instance.PlaySoundEvent(zoom.m_soundEventDatabaseID);
+            }
+        }
+    }
+
+    /// <summary>Interruptor deslizante: verde com a bolinha à direita = ligado; vermelho à esquerda = desligado.</summary>
+    internal class ToggleSwitch : MonoBehaviour, IPointerDownHandler, IPointerClickHandler
+    {
+        private static readonly Color On = new Color(0.20f, 0.78f, 0.40f);
+        private static readonly Color Off = new Color(0.90f, 0.32f, 0.25f);
+        private const float Travel = 13f;
+
+        private Image _track;
+        private RectTransform _knob;
+        private Action<bool> _changed;
+        private float _position;
+
+        public bool Value { get; private set; }
+
+        public void Init(Image track, RectTransform knob, bool value, Action<bool> changed)
+        {
+            _track = track;
+            _knob = knob;
+            _changed = changed;
+            Set(value, instant: true);
+        }
+
+        public void Set(bool value, bool instant = false)
+        {
+            Value = value;
+            if (instant)
+            {
+                _position = value ? 1f : 0f;
+                Apply();
+            }
+        }
+
+        // Sem isto o "botão pressionado" vai para a janela (arrastável) e o Unity não entrega o clique aqui.
+        public void OnPointerDown(PointerEventData eventData)
+        {
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button != PointerEventData.InputButton.Left)
+            {
+                return;
+            }
+            Value = !Value;
+            Controls.PlayClick();
+            try
+            {
+                _changed?.Invoke(Value);
+            }
+            catch (Exception e)
+            {
+                Plugin.Log.LogError("Falha no interruptor: " + e);
+            }
+        }
+
+        private void Update()
+        {
+            float target = Value ? 1f : 0f;
+            if (!Mathf.Approximately(_position, target))
+            {
+                _position = Mathf.MoveTowards(_position, target, Time.unscaledDeltaTime * 7f);
+                Apply();
+            }
+        }
+
+        private void Apply()
+        {
+            _knob.anchoredPosition = new Vector2(Mathf.Lerp(-Travel, Travel, _position), 0f);
+            _track.color = Color.Lerp(Off, On, _position);
+        }
+    }
+
+    /// <summary>Roda uma ação a cada frame enquanto o objeto estiver ativo (atualiza números da página).</summary>
+    internal class LiveUpdate : MonoBehaviour
+    {
+        public Action Tick;
+
+        private void Update()
+        {
+            try
+            {
+                Tick?.Invoke();
+            }
+            catch (Exception e)
+            {
+                Plugin.Log.LogError("Falha ao atualizar a página: " + e);
+                Tick = null;
+            }
+        }
+    }
+}
