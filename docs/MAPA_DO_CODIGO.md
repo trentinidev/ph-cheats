@@ -201,3 +201,39 @@ O que cada mod de código altera e que encosta no Cheats:
 
 Ninguém altera `HospitalManagementPanelController`, `IconButtonController`, `Hospital.Pay/Spend`,
 `InsuranceCompany`, `CreateCharacterPatient` nem o tweakable de pagamento.
+
+## 12. Descobertas durante a implementação
+
+Coisas que só apareceram ao escrever e testar o mod (versão 1.0.0):
+
+- **Ícones só depois do Start:** o `IconManager` termina de carregar depois do
+  `MainPanelController.Start`. O botão é criado por verificação a cada frame, não por patch.
+- **Clonar a janela:** `HospitalManagementPanelController.m_panel` é a própria janela, e o título
+  grande é `m_textCurrentSheet` (o `m_textHospitalName` é a linha menor).
+- **Clique atravessando:** janela nova precisa entrar em `MapEditorUIController.m_panelsBlockingInput`,
+  senão o `IsMouseInUI` não a enxerga e o clique seleciona quem está no mapa atrás.
+- **Controles próprios:** quem só implementa `IPointerClickHandler` perde o clique para a janela
+  arrastável; precisa também de `IPointerDownHandler`.
+- **Campos de texto:** `UIState.Dialog` bloqueia os atalhos (1–4, Delete, Esc), mas com ele o
+  Enter confirma o diálogo da vez (`m_activeDialogType`); por isso o tipo vira `None` enquanto se
+  digita, e a câmera (`CameraController.m_enabled`) é desligada.
+- **F8** é o Modo Médico do jogo (DLC); o atalho do mod é F9.
+- **Seleção:** no modo normal não existe sala selecionada; o painel de sala só abre no modo de
+  gerenciamento. O "Resetar sala" usa a sala do personagem selecionado.
+- **Paciente gerado:** criado com `CreateCharacterPatient(..., doença, mobilidade, convênio)`, estado
+  `Spawned` e `m_fVisitTime` poucos minutos à frente; a janela de chegada do jogo é de 0,1 h.
+  Ambulância exige convênio com `m_immobileSpawnedToday > 0`, senão o jogo manda embora.
+- **Morte:** todo óbito passa por `BehaviorPatient.TriggerDeath` (chamado pelo script de colapso e
+  pelo Smarter Diagnosis).
+- **Alta limpa:** `HospitalizationState.WaitingToBeReleased` faz o jogo chamar o `SendHome` dele
+  (paga e conta como tratado).
+- **Procedimento "laranja":** é o `m_activeExamination`/tratamento ativo, com script em andamento.
+- **Contratar direto:** `HiringManager.HiredCharacter` + `Hire(...)`; o departamento vem de
+  `Hospital.m_activeDepartment` em `Floor.AddCharacter`. Subir o nível de médico para 4 usa o
+  departamento do funcionário, então o nível é ajustado depois do `Hire`.
+- **Nível máximo:** 5 para médicos e 3 para os demais cargos; habilidades vão até 5.
+- **Construção grátis:** `m_freeBuilding` é gravado no save; o Prefix do `InGameMenuController.Save`
+  grava o valor original.
+- **Velocidade:** `GetSpeedModifier` tem cinco implementações independentes (nenhuma chama a base).
+- **Oficina:** o menu do jogo publica a pasta `StreamingAssets\Addons\<pasta>` (precisa de
+  `Database\ModAddon.xml` e `preview.png`) e grava ali o `steam_workshop_id.txt`.

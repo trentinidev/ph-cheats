@@ -1,0 +1,26 @@
+Trentini Cheats - Project Hospital
+==================================
+
+PT-BR
+-----
+Este é um mod de código: precisa do BepInEx 5 instalado no Project Hospital.
+
+1. Instale o BepInEx 5 (x64) na pasta do jogo, se ainda não tiver.
+2. Copie esta pasta inteira (com TrentiniCheats.dll, lang e assets) para:
+   <pasta do jogo>\BepInEx\plugins\TrentiniCheats\
+3. Abra o jogo e carregue um hospital: o botão da varinha aparece na barra
+   inferior, à direita. Atalho: F9.
+
+As opções ficam em BepInEx\config\trentinidev.cheats.cfg e valem para todos os saves.
+
+EN
+--
+This is a code mod: it needs BepInEx 5 installed in Project Hospital.
+
+1. Install BepInEx 5 (x64) in the game folder, if you don't have it yet.
+2. Copy this whole folder (with TrentiniCheats.dll, lang and assets) to:
+   <game folder>\BepInEx\plugins\TrentiniCheats\
+3. Start the game and load a hospital: the magic wand button shows up at the
+   right of the bottom bar. Shortcut: F9.
+
+Settings live in BepInEx\config\trentinidev.cheats.cfg and apply to every save.

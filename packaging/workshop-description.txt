@@ -1,0 +1,39 @@
+[h1]Trentini Cheats[/h1]
+A cheats window for Project Hospital, in the game's own style. Click the magic wand at the right of the bottom bar (or press [b]F9[/b]).
+
+[b]Requires BepInEx 5.[/b] After subscribing, copy this item's folder to [i]<game folder>\BepInEx\plugins\TrentiniCheats\[/i] (see INSTALL.txt inside it).
+
+[h2]Tabs[/h2]
+[list]
+[*][b]Unstuck[/b] - unstick the selected staff member or patient, force a clean discharge, cancel any procedure (including the locked "orange" ones), reset a room, and "unstick everything" with confirmation.
+[*][b]Staff[/b] - edit traits, max training (one person or the whole department), free agency refresh, custom hiring (role, level, shift, traits).
+[*][b]Patients[/b] - spawn patients that walk in from the map edge with diagnoses your hospital can actually treat right now (works with modded departments), arrival flow 0-300%, pause arrivals, patience times, no deaths.
+[*][b]Economy[/b] - add or set money, patient payment multiplier (replaces "3x Money" style mods).
+[*][b]Building[/b] - free building, even with a negative balance (not stored in the save).
+[*][b]Diagnosis[/b] - reveal the real diagnosis, near-instant lab and imaging results.
+[*][b]Needs[/b] - freeze hunger/bladder/tiredness, walking speed 0.5x-5x.
+[/list]
+
+All settings are saved in [i]BepInEx\config\trentinidev.cheats.cfg[/i] and apply to every save.
+
+[h2]Compatibility[/h2]
+Only small Harmony prefixes/postfixes; no game or mod files are changed. Built and tested alongside Loupito75's mods (Traffic Control, Shift Handover, Fixes, Flow Optimizer, Patient Life, Porters, EMS and others) and Smarter Diagnosis and Treatment. Departments, diseases, traits and roles are read from the game database, so content mods such as HAO work automatically.
+
+Languages: Brazilian Portuguese and English.
+
+[hr][/hr]
+
+[h1]Trentini Cheats (PT-BR)[/h1]
+Uma janela de cheats para o Project Hospital, no estilo do próprio jogo. Clique na varinha à direita da barra inferior (ou aperte [b]F9[/b]).
+
+[b]Precisa do BepInEx 5.[/b] Depois de se inscrever, copie a pasta deste item para [i]<pasta do jogo>\BepInEx\plugins\TrentiniCheats\[/i] (veja o INSTALL.txt dentro dela).
+
+[list]
+[*][b]Destravar[/b] - funcionário ou paciente selecionado, alta forçada limpa, cancelar qualquer procedimento (inclusive os "laranja"), resetar sala e "destravar tudo" com confirmação.
+[*][b]Equipe[/b] - editar traços, treinamento máximo, agência grátis e contratação personalizada.
+[*][b]Pacientes[/b] - gerar pacientes com doenças que o hospital trata agora, fluxo de chegada 0-300%, pausar chegadas, paciência e sem mortes.
+[*][b]Economia[/b] - adicionar ou definir dinheiro e multiplicador de pagamento.
+[*][b]Construção[/b] - construção grátis, mesmo com saldo negativo.
+[*][b]Diagnóstico[/b] - revelar a doença real e resultados de exame quase instantâneos.
+[*][b]Necessidades[/b] - congelar fome/bexiga/cansaço e velocidade de caminhada.
+[/list]
