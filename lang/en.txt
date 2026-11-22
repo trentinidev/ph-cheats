@@ -63,3 +63,40 @@ PAT_NODEATHS=No deaths
 PAT_NODEATHS_SWITCH=Give a minimum chance of surviving collapses
 PAT_SURVIVAL_LABEL=Minimum survival chance:
 PAT_NODEATHS_HINT=The game has no "health": death happens in a collapse. 100% = nobody dies.
+
+# Unstuck tab
+UNS_CHARACTER=Selected character
+UNS_NOTHING_SELECTED=None: click a staff member or patient on the map.
+UNS_SELECTED={0} ({1})
+UNS_KIND_PATIENT=patient
+UNS_KIND_DOCTOR=doctor
+UNS_KIND_NURSE=nurse
+UNS_KIND_LAB=lab specialist
+UNS_KIND_JANITOR=janitor
+UNS_KIND_OTHER=character
+UNS_UNSTICK_SELECTED=Unstick selected
+UNS_DISCHARGE=Force discharge
+UNS_CANCEL_ACTIVE=Cancel in progress
+UNS_CANCEL_ALL=Cancel all
+UNS_ROOM=Room of the selected character
+UNS_NO_ROOM=None: select someone standing inside the room.
+UNS_RESET_ROOM=Reset room
+UNS_ALL=Unstick everything
+UNS_THRESHOLD_LABEL=Stuck = same action for more than:
+UNS_SEARCH=Find stuck characters
+UNS_NONE_FOUND=Nobody stuck found.
+UNS_FOUND=Found {0}: {1}
+UNS_AND_MORE= and {0} more
+UNS_CONFIRM=Unstick all
+UNS_CANCEL=Cancel
+UNS_ALL_DONE={0} character(s) unstuck.
+UNS_SELECT_CHARACTER=Select a character on the map first.
+UNS_SELECT_STAFF=Select a staff member on the map first.
+UNS_SELECT_PATIENT=Select a patient on the map first.
+UNS_SELECT_ROOM=Select a character standing inside the room to reset.
+UNS_OFF_SHIFT={0} is off shift; nothing to unstick.
+UNS_PATIENT_BUSY={0} is arriving, collapsing or already gone; can't touch them now.
+UNS_DONE={0} unstuck.
+UNS_DISCHARGED={0} discharged.
+UNS_CANCELLED={0} procedure(s) cancelled for {1}.
+UNS_ROOM_DONE=Room reset: {0} procedure(s) stopped, {1} reservation(s) released.

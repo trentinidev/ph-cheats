@@ -63,3 +63,40 @@ PAT_NODEATHS=Sem mortes
 PAT_NODEATHS_SWITCH=Dar uma chance mínima de sobreviver a colapsos
 PAT_SURVIVAL_LABEL=Chance mínima de sobreviver:
 PAT_NODEATHS_HINT=O jogo não tem "vida": a morte acontece num colapso. 100% = ninguém morre.
+
+# Aba Destravar
+UNS_CHARACTER=Personagem selecionado
+UNS_NOTHING_SELECTED=Nenhum: clique num funcionário ou paciente no mapa.
+UNS_SELECTED={0} ({1})
+UNS_KIND_PATIENT=paciente
+UNS_KIND_DOCTOR=médico
+UNS_KIND_NURSE=enfermeiro(a)
+UNS_KIND_LAB=técnico(a) de laboratório
+UNS_KIND_JANITOR=zelador(a)
+UNS_KIND_OTHER=personagem
+UNS_UNSTICK_SELECTED=Destravar selecionado
+UNS_DISCHARGE=Forçar alta
+UNS_CANCEL_ACTIVE=Cancelar em andamento
+UNS_CANCEL_ALL=Cancelar todos
+UNS_ROOM=Sala do personagem selecionado
+UNS_NO_ROOM=Nenhuma: selecione alguém que esteja dentro da sala.
+UNS_RESET_ROOM=Resetar sala
+UNS_ALL=Destravar tudo
+UNS_THRESHOLD_LABEL=Travado = parado na mesma ação há mais de:
+UNS_SEARCH=Procurar travados
+UNS_NONE_FOUND=Ninguém travado encontrado.
+UNS_FOUND=Encontrados {0}: {1}
+UNS_AND_MORE= e mais {0}
+UNS_CONFIRM=Destravar todos
+UNS_CANCEL=Cancelar
+UNS_ALL_DONE={0} personagem(ns) destravado(s).
+UNS_SELECT_CHARACTER=Selecione um personagem no mapa primeiro.
+UNS_SELECT_STAFF=Selecione um funcionário no mapa primeiro.
+UNS_SELECT_PATIENT=Selecione um paciente no mapa primeiro.
+UNS_SELECT_ROOM=Selecione um personagem que esteja dentro da sala a resetar.
+UNS_OFF_SHIFT={0} está fora do turno; não há o que destravar.
+UNS_PATIENT_BUSY={0} está chegando, em colapso ou já saiu; não dá para mexer agora.
+UNS_DONE={0} destravado(a).
+UNS_DISCHARGED=Alta dada a {0}.
+UNS_CANCELLED={0} procedimento(s) cancelado(s) de {1}.
+UNS_ROOM_DONE=Sala resetada: {0} procedimento(s) interrompido(s), {1} reserva(s) solta(s).

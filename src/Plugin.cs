@@ -46,6 +46,7 @@ namespace TrentiniCheats
             Cheats.ArrivalControl.Bind(Config);
             Cheats.Patience.Bind(Config);
             Cheats.NoDeaths.Bind(Config);
+            Cheats.Unstuck.Bind(Config);
 
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
             Log.LogInfo($"{Name} {BuildInfo.Version} carregado.");

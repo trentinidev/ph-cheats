@@ -34,7 +34,7 @@ namespace TrentiniCheats.UI
 
         private static readonly Tab[] Tabs =
         {
-            new Tab { TitleKey = "TAB_UNSTUCK", Stage = 4, IconInactive = 34, IconActive = 33 },
+            new Tab { TitleKey = "TAB_UNSTUCK", Stage = 4, Builder = Pages.UnstuckPage.Build, IconInactive = 34, IconActive = 33 },
             new Tab { TitleKey = "TAB_STAFF", Stage = 5, IconInactive = 241, IconActive = 242 },
             new Tab { TitleKey = "TAB_PATIENTS", Stage = 3, Builder = Pages.PatientsPage.Build, Glyph = 184 },
             new Tab { TitleKey = "TAB_ECONOMY", Stage = 2, Builder = Pages.EconomyPage.Build, IconInactive = 228, IconActive = 229 },
@@ -112,6 +112,13 @@ namespace TrentiniCheats.UI
                 throw;
             }
             _root = clone;
+            // Entra na lista de painéis que bloqueiam o mouse, como as janelas do jogo; sem isso
+            // o clique atravessa a janela e seleciona quem estiver no mapa atrás dela.
+            MapEditorUIController ui = MapEditorUIController.Instance;
+            if (ui != null && ui.m_panelsBlockingInput != null && !ui.m_panelsBlockingInput.Contains(clone))
+            {
+                ui.m_panelsBlockingInput.Add(clone);
+            }
             GameUi.Dump("Janela de cheats (montada)", clone.transform, 6);
             Plugin.Log.LogInfo("Janela de cheats montada.");
             return true;
@@ -300,6 +307,15 @@ namespace TrentiniCheats.UI
             }
             page.gameObject.SetActive(false);
             return page.gameObject;
+        }
+
+        /// <summary>Reajusta a altura da janela à aba ativa (para páginas que mostram/escondem linhas).</summary>
+        public static void Refit()
+        {
+            if (_root != null && _root.activeSelf)
+            {
+                FitToPage(Tabs[_activeTab].Page);
+            }
         }
 
         /// <summary>
