@@ -76,8 +76,8 @@ Age sobre o personagem selecionado no mapa.
 ### Economia ($)
 - Adicionar dinheiro (+10K, +100K, +1M ou valor livre, inclusive negativo) e definir o saldo.
   Mexe direto no saldo: não entra nas estatísticas de receita nem dá conquista.
-- **Multiplicador de pagamento dos pacientes** (`TWEAKABLE_PATIENT_PAYMENTS_PERCENT`): 1x, 2x, 3x,
-  6x, 10x ou valor livre. Mostra o valor vanilla, o dos mods de XML e o que está em efeito.
+- **Multiplicador de pagamento dos pacientes** (`TWEAKABLE_PATIENT_PAYMENTS_PERCENT`): 1x, 2x, 5x e
+  10x ou valor livre. Mostra o valor vanilla, o dos mods de XML e o que está em efeito.
   Substitui o mod "3x Money".
 
 ### Construção (martelo)

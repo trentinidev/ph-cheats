@@ -7,7 +7,7 @@ namespace TrentiniCheats.UI.Pages
     /// <summary>Aba Economia: adicionar/definir dinheiro e multiplicador de pagamento dos pacientes.</summary>
     internal static class EconomyPage
     {
-        private static readonly float[] MultiplierPresets = { 1f, 2f, 3f, 6f, 10f };
+        private static readonly float[] MultiplierPresets = { 1f, 2f, 5f, 10f };
 
         public static void Build(RectTransform page)
         {
@@ -69,7 +69,7 @@ namespace TrentiniCheats.UI.Pages
             Controls.Label(switchRow, Strings.Get("ECO_PAYMENT_SWITCH"), 15);
 
             RectTransform multiplierRow = Controls.Row(page);
-            Controls.Label(multiplierRow, Strings.Get("ECO_MULTIPLIER_LABEL"), 15, FontStyle.Normal, 110f);
+            Controls.Label(multiplierRow, Strings.Get("ECO_MULTIPLIER_LABEL"), 15, FontStyle.Normal, 104f);
             InputField multiplierField = null;
             System.Action applyMultiplier = () =>
             {
@@ -80,13 +80,13 @@ namespace TrentiniCheats.UI.Pages
                 }
                 multiplierField.text = PaymentMultiplier.FormatMultiplier(PaymentMultiplier.Multiplier.Value);
             };
-            multiplierField = Controls.Field(multiplierRow, 86f, "6,0x");
+            multiplierField = Controls.Field(multiplierRow, 80f, "5,0x");
             multiplierField.text = PaymentMultiplier.FormatMultiplier(PaymentMultiplier.Multiplier.Value);
             multiplierField.onEndEdit.AddListener(_ => applyMultiplier());
             foreach (float preset in MultiplierPresets)
             {
                 float value = preset;
-                Controls.Button(multiplierRow, value.ToString("0", Strings.Culture) + "x", 40f, () =>
+                Controls.Button(multiplierRow, value.ToString("0", Strings.Culture) + "x", 56f, () =>
                 {
                     PaymentMultiplier.Multiplier.Value = value;
                     multiplierField.text = PaymentMultiplier.FormatMultiplier(value);
