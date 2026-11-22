@@ -36,7 +36,7 @@ namespace TrentiniCheats.UI
         {
             new Tab { TitleKey = "TAB_UNSTUCK", Stage = 4, IconInactive = 34, IconActive = 33 },
             new Tab { TitleKey = "TAB_STAFF", Stage = 5, IconInactive = 241, IconActive = 242 },
-            new Tab { TitleKey = "TAB_PATIENTS", Stage = 3, Glyph = 184 },
+            new Tab { TitleKey = "TAB_PATIENTS", Stage = 3, Builder = Pages.PatientsPage.Build, Glyph = 184 },
             new Tab { TitleKey = "TAB_ECONOMY", Stage = 2, Builder = Pages.EconomyPage.Build, IconInactive = 228, IconActive = 229 },
             new Tab { TitleKey = "TAB_BUILDING", Stage = 5, IconInactive = 28, IconActive = 27 },
             new Tab { TitleKey = "TAB_DIAGNOSIS", Stage = 5, IconInactive = 273, IconActive = 272 },

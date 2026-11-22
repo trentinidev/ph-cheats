@@ -32,3 +32,34 @@ ECO_MULTIPLIER_LABEL=Multiplier:
 ECO_VANILLA=Base game (vanilla): {0}
 ECO_XML=Set by XML mods: {0}
 ECO_EFFECTIVE=In effect now: {0}
+
+# Patients tab
+PAT_SPAWN=Spawn patients
+PAT_MODE_LABEL=Arrival:
+PAT_MODE_WALKING=Walking
+PAT_MODE_AMBULANCE=Ambulance
+PAT_MODE_MIXED=Mixed
+PAT_AMOUNT_LABEL=Amount:
+PAT_SPAWN_BUTTON=Spawn
+PAT_SPAWNING=Spawning patients: {0} of {1}...
+PAT_SPAWNED={0} patient(s) on the way to the hospital.
+PAT_SPAWNED_PARTIAL={0} patient(s) on the way; {1} could not be spawned (see the log).
+PAT_NO_TREATABLE=No treatable diagnosis right now: open departments with rooms and staff.
+PAT_NO_TREATABLE_AMBULANCE=No treatable ambulance diagnosis right now (needs working hospitalization).
+PAT_NO_AMBULANCE=Ambulance unavailable: needs an ambulance, working hospitalization and an insurer with ambulance slots today.
+PAT_POSSIBLE=Treatable now: {0} walking diagnoses ({1} departments), {2} by ambulance{3}.
+PAT_POSSIBLE_NO_AMBULANCE= (ambulance unavailable)
+PAT_ARRIVAL=Patient arrivals
+PAT_PAUSE=Pause arrivals (patients spawned above still come)
+PAT_FLOW_LABEL=Flow:
+PAT_FLOW_HINT=Flow applies from the next day; pausing applies right away.
+PAT_PATIENCE=Patient patience
+PAT_PATIENCE_SWITCH=Use the times below (overrides the XML value)
+PAT_LEAVE_LABEL=Time until leaving:
+PAT_WARNING_LABEL=Warning before leaving:
+PAT_MAXWAIT_LABEL=Maximum wait for care:
+PAT_HOURS_NOW=now {0} (game: {1})
+PAT_NODEATHS=No deaths
+PAT_NODEATHS_SWITCH=Give a minimum chance of surviving collapses
+PAT_SURVIVAL_LABEL=Minimum survival chance:
+PAT_NODEATHS_HINT=The game has no "health": death happens in a collapse. 100% = nobody dies.

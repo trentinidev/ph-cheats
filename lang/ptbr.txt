@@ -32,3 +32,34 @@ ECO_MULTIPLIER_LABEL=Multiplicador:
 ECO_VANILLA=Jogo base (vanilla): {0}
 ECO_XML=Definido pelos mods de XML: {0}
 ECO_EFFECTIVE=Em efeito agora: {0}
+
+# Aba Pacientes
+PAT_SPAWN=Gerar pacientes
+PAT_MODE_LABEL=Chegada:
+PAT_MODE_WALKING=Andando
+PAT_MODE_AMBULANCE=Ambulância
+PAT_MODE_MIXED=Misto
+PAT_AMOUNT_LABEL=Quantidade:
+PAT_SPAWN_BUTTON=Gerar
+PAT_SPAWNING=Gerando pacientes: {0} de {1}...
+PAT_SPAWNED={0} paciente(s) a caminho do hospital.
+PAT_SPAWNED_PARTIAL={0} paciente(s) a caminho; {1} não puderam ser gerados (veja o log).
+PAT_NO_TREATABLE=Nenhuma doença tratável agora: abra departamentos com salas e equipe.
+PAT_NO_TREATABLE_AMBULANCE=Nenhuma doença de ambulância tratável agora (precisa de internação funcionando).
+PAT_NO_AMBULANCE=Ambulância indisponível: precisa de ambulância, internação funcionando e convênio com vagas de ambulância hoje.
+PAT_POSSIBLE=Tratáveis agora: {0} doenças andando ({1} departamentos), {2} de ambulância{3}.
+PAT_POSSIBLE_NO_AMBULANCE= (ambulância indisponível)
+PAT_ARRIVAL=Chegada de pacientes
+PAT_PAUSE=Pausar chegadas (os gerados acima continuam vindo)
+PAT_FLOW_LABEL=Fluxo:
+PAT_FLOW_HINT=O fluxo vale a partir do próximo dia; pausar vale na hora.
+PAT_PATIENCE=Paciência dos pacientes
+PAT_PATIENCE_SWITCH=Usar os tempos abaixo (ignora o valor dos XML)
+PAT_LEAVE_LABEL=Tempo até ir embora:
+PAT_WARNING_LABEL=Aviso antes de ir embora:
+PAT_MAXWAIT_LABEL=Espera máxima por atendimento:
+PAT_HOURS_NOW=agora {0} (jogo: {1})
+PAT_NODEATHS=Sem mortes
+PAT_NODEATHS_SWITCH=Dar uma chance mínima de sobreviver a colapsos
+PAT_SURVIVAL_LABEL=Chance mínima de sobreviver:
+PAT_NODEATHS_HINT=O jogo não tem "vida": a morte acontece num colapso. 100% = ninguém morre.

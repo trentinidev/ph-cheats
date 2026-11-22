@@ -42,6 +42,10 @@ namespace TrentiniCheats
                 "Grava a hierarquia da barra inferior e da janela em BepInEx\\TrentiniCheats_ui.txt (diagnóstico).");
 
             Cheats.PaymentMultiplier.Bind(Config);
+            Cheats.PatientSpawner.Bind(Config);
+            Cheats.ArrivalControl.Bind(Config);
+            Cheats.Patience.Bind(Config);
+            Cheats.NoDeaths.Bind(Config);
 
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
             Log.LogInfo($"{Name} {BuildInfo.Version} carregado.");
@@ -52,6 +56,8 @@ namespace TrentiniCheats
             EnsureButton();
             TextInputGuard.Tick();
             Cheats.PaymentMultiplier.Tick();
+            Cheats.Patience.Tick();
+            Cheats.PatientSpawner.Tick();
             if (!ToggleKey.Value.IsDown() || MainPanelController.sm_instance == null || IsTyping())
             {
                 return;

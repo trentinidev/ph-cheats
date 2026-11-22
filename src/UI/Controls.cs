@@ -173,6 +173,93 @@ namespace TrentiniCheats.UI
             return toggle;
         }
 
+        /// <summary>Controle deslizante: trilho cinza, parte preenchida verde e bolinha branca.</summary>
+        public static Slider Slider(Transform parent, float min, float max, float value, bool wholeNumbers, Action<float> onChanged)
+        {
+            RectTransform rect = GameUi.CreateRect("Slider", parent);
+            rect.gameObject.SetActive(false);
+            LayoutElement element = Size(rect, -1f, 26f);
+            element.flexibleWidth = 1f;
+            element.minWidth = 120f;
+
+            RectTransform track = GameUi.CreateRect("Track", rect);
+            track.anchorMin = new Vector2(0f, 0.5f);
+            track.anchorMax = new Vector2(1f, 0.5f);
+            track.sizeDelta = new Vector2(-22f, 8f);
+            var trackImage = track.gameObject.AddComponent<Image>();
+            trackImage.sprite = GameUi.PillSprite();
+            trackImage.color = new Color(0.78f, 0.78f, 0.78f);
+
+            RectTransform fillArea = GameUi.CreateRect("FillArea", rect);
+            fillArea.anchorMin = new Vector2(0f, 0.5f);
+            fillArea.anchorMax = new Vector2(1f, 0.5f);
+            fillArea.sizeDelta = new Vector2(-22f, 8f);
+            RectTransform fill = GameUi.CreateRect("Fill", fillArea);
+            GameUi.Stretch(fill);
+            var fillImage = fill.gameObject.AddComponent<Image>();
+            fillImage.sprite = GameUi.PillSprite();
+            fillImage.color = new Color(0.20f, 0.78f, 0.40f);
+            fillImage.raycastTarget = false;
+
+            RectTransform handleArea = GameUi.CreateRect("HandleArea", rect);
+            GameUi.Stretch(handleArea);
+            handleArea.offsetMin = new Vector2(11f, 0f);
+            handleArea.offsetMax = new Vector2(-11f, 0f);
+            RectTransform handle = GameUi.CreateRect("Handle", handleArea);
+            handle.sizeDelta = new Vector2(22f, 0f);
+            var handleImage = handle.gameObject.AddComponent<Image>();
+            handleImage.sprite = GameUi.KnobSprite();
+            handleImage.preserveAspect = true;
+
+            var slider = rect.gameObject.AddComponent<Slider>();
+            slider.fillRect = fill;
+            slider.handleRect = handle;
+            slider.targetGraphic = handleImage;
+            slider.direction = UnityEngine.UI.Slider.Direction.LeftToRight;
+            slider.minValue = min;
+            slider.maxValue = max;
+            slider.wholeNumbers = wholeNumbers;
+            slider.value = value;
+            slider.onValueChanged.AddListener(v =>
+            {
+                try
+                {
+                    onChanged(v);
+                }
+                catch (Exception e)
+                {
+                    Plugin.Log.LogError("Falha no controle deslizante: " + e);
+                }
+            });
+            rect.gameObject.SetActive(true);
+            return slider;
+        }
+
+        /// <summary>Grupo de opções exclusivas; a escolhida fica escura, como a aba ativa.</summary>
+        public static void Choice(Transform parent, string[] labels, int selected, float width, Action<int> onSelected)
+        {
+            var buttons = new Button[labels.Length];
+            Action<int> paint = index =>
+            {
+                for (int i = 0; i < buttons.Length; i++)
+                {
+                    bool on = i == index;
+                    buttons[i].targetGraphic.color = on ? new Color(0.33f, 0.33f, 0.33f) : Color.white;
+                    buttons[i].GetComponentInChildren<Text>().color = on ? Color.white : TextDark;
+                }
+            };
+            for (int i = 0; i < labels.Length; i++)
+            {
+                int index = i;
+                buttons[i] = Button(parent, labels[i], width, () =>
+                {
+                    paint(index);
+                    onSelected(index);
+                });
+            }
+            paint(selected);
+        }
+
         public static LayoutElement Size(RectTransform rect, float width, float height)
         {
             var element = rect.gameObject.GetComponent<LayoutElement>() ?? rect.gameObject.AddComponent<LayoutElement>();
