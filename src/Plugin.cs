@@ -54,6 +54,7 @@ namespace TrentiniCheats
             Cheats.TimeCheats.Bind(Config);
             Cheats.ReputationCheats.Bind(Config);
             Cheats.EconomyCosts.Bind(Config);
+            Cheats.DlcCheats.Bind(Config);
 
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
             Log.LogInfo($"{Name} {BuildInfo.Version} carregado.");
