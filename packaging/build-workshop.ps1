@@ -16,19 +16,33 @@
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File packaging\build-workshop.ps1
   powershell -ExecutionPolicy Bypass -File packaging\build-workshop.ps1 -InstallToAddons
+  powershell -ExecutionPolicy Bypass -File packaging\build-workshop.ps1 -Version 1.1.0 -Label 1.1.0-preview.1
+
+  -Version troca a versão só nesta compilação (precisa ser numérica: o BepInEx recusa
+  "1.1.0-preview"); -Label muda só o nome do zip, para prévias.
 #>
 param(
     [switch]$InstallToAddons,
-    [string]$GameDir = 'S:\SteamLibrary\steamapps\common\Project Hospital'
+    [string]$GameDir = 'S:\SteamLibrary\steamapps\common\Project Hospital',
+    [string]$Version = '',
+    [string]$Label = ''
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $csproj = Join-Path $root 'TrentiniCheats.csproj'
-$version = ([xml](Get-Content $csproj -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+$projectVersion = ([xml](Get-Content $csproj -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+# Atenção: no PowerShell $Version e $version são a mesma variável; por isso o nome diferente.
+$buildArgs = @($csproj, '-c', 'Release', '-nologo', "-p:GameDir=$GameDir")
+$buildVersion = $projectVersion
+if ($Version) {
+    $buildVersion = $Version
+    $buildArgs += "-p:Version=$Version"
+}
+if (-not $Label) { $Label = $buildVersion }
 
-Write-Host "== Compilando Trentini Cheats $version"
-& dotnet build $csproj -c Release -nologo "-p:GameDir=$GameDir"
+Write-Host "== Compilando Trentini Cheats $buildVersion"
+& dotnet build @buildArgs
 if ($LASTEXITCODE -ne 0) { throw 'A compilação falhou.' }
 
 $bin = Join-Path $root 'bin\Release'
@@ -42,7 +56,7 @@ Copy-Item (Join-Path $bin 'lang') $package -Recurse
 Copy-Item (Join-Path $bin 'assets') $package -Recurse
 Copy-Item (Join-Path $PSScriptRoot 'workshop\*') $package -Recurse
 
-$zip = Join-Path $dist "TrentiniCheats-$version.zip"
+$zip = Join-Path $dist "TrentiniCheats-$Label.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 # Entradas escritas uma a uma com "/": o Compress-Archive e o ZipFile do .NET Framework
 # gravam "\", que alguns descompactadores não entendem como pastas.
