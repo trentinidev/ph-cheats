@@ -6,12 +6,15 @@ A cheats window for Project Hospital, in the game's own style. Click the magic w
 [h2]Tabs[/h2]
 [list]
 [*][b]Unstuck[/b] - unstick the selected staff member or patient, force a clean discharge, cancel any procedure (including the locked "orange" ones), reset a room, and "unstick everything" with confirmation.
-[*][b]Staff[/b] - edit traits, max training (one person or the whole department), free agency refresh, custom hiring (role, level, shift, traits).
-[*][b]Patients[/b] - spawn patients that walk in from the map edge with diagnoses your hospital can actually treat right now (works with modded departments), arrival flow 0-300%, pause arrivals, patience times, no deaths.
-[*][b]Economy[/b] - add or set money, patient payment multiplier (replaces "3x Money" style mods).
-[*][b]Building[/b] - free building, even with a negative balance (not stored in the save).
+[*][b]Staff[/b] - edit traits, max training (one person or the whole department), free agency refresh, custom hiring (role, level, shift, traits), promote and clone the selected employee, lock or boost morale.
+[*][b]Patients[/b] - spawn patients that walk in from the map edge with diagnoses your hospital can actually treat right now (works with modded departments), spawn a specific diagnosis, mass-casualty event, arrival flow 0-300%, pause arrivals, patience times, no deaths, cure the selected patient or every critical one, discharge everyone.
+[*][b]Economy[/b] - add or set money, patient payment multiplier (replaces "3x Money" style mods), pay off or forgive loans, zero interest, cost multiplier per category (wages included), today's balance by category and department.
+[*][b]Building[/b] - free building, even with a negative balance (not stored in the save), unlock everything, no dirt or blood.
 [*][b]Diagnosis[/b] - reveal the real diagnosis, near-instant lab and imaging results.
 [*][b]Needs[/b] - freeze hunger/bladder/tiredness, walking speed 0.5x-5x.
+[*][b]Hospital[/b] - skip to an hour without losing arrivals or shifts, 20x and 50x speed, auto-pause on collapse, death or untreated patient, lock prestige, unlock insurance companies, complete insurance and mission objectives.
+[*][b]DLCs[/b] - sales multiplier for gift shop, pharmacy and food (Hospital Services), no contagion, force or end an outbreak (Infectious Diseases).
+[*][b]Debug[/b] - the game's own developer panel, map overlays (pathfinding grid, reserved tiles, object users), validate the hospital, force a collapse on the selected patient, counters.
 [/list]
 
 All settings are saved in [i]BepInEx\config\trentinidev.cheats.cfg[/i] and apply to every save.
@@ -30,10 +33,13 @@ Uma janela de cheats para o Project Hospital, no estilo do próprio jogo. Clique
 
 [list]
 [*][b]Destravar[/b] - funcionário ou paciente selecionado, alta forçada limpa, cancelar qualquer procedimento (inclusive os "laranja"), resetar sala e "destravar tudo" com confirmação.
-[*][b]Equipe[/b] - editar traços, treinamento máximo, agência grátis e contratação personalizada.
-[*][b]Pacientes[/b] - gerar pacientes com doenças que o hospital trata agora, fluxo de chegada 0-300%, pausar chegadas, paciência e sem mortes.
-[*][b]Economia[/b] - adicionar ou definir dinheiro e multiplicador de pagamento.
-[*][b]Construção[/b] - construção grátis, mesmo com saldo negativo.
+[*][b]Equipe[/b] - editar traços, treinamento máximo, agência grátis, contratação personalizada, promover e clonar o selecionado, travar ou melhorar a moral.
+[*][b]Pacientes[/b] - gerar pacientes com doenças que o hospital trata agora ou com diagnóstico específico, evento de múltiplas vítimas, fluxo de chegada 0-300%, pausar chegadas, paciência, sem mortes, curar o selecionado ou os críticos e dar alta para todos.
+[*][b]Economia[/b] - adicionar ou definir dinheiro, multiplicador de pagamento, quitar ou perdoar empréstimo, juros zero, custos por categoria (inclusive salários) e saldo do dia.
+[*][b]Construção[/b] - construção grátis, mesmo com saldo negativo, desbloquear tudo e sem sujeira.
 [*][b]Diagnóstico[/b] - revelar a doença real e resultados de exame quase instantâneos.
 [*][b]Necessidades[/b] - congelar fome/bexiga/cansaço e velocidade de caminhada.
+[*][b]Hospital[/b] - pular para uma hora sem perder chegadas nem turnos, velocidades 20x e 50x, pausa automática, travar prestígio, desbloquear convênios e concluir objetivos.
+[*][b]DLCs[/b] - multiplicador de vendas (Hospital Services), sem contágio, forçar ou encerrar surto (Infectious Diseases).
+[*][b]Depuração[/b] - painel de desenvolvedor do jogo, sobreposições no mapa, validar hospital, colapso forçado no paciente selecionado e contadores.
 [/list]
