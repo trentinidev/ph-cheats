@@ -33,6 +33,60 @@ namespace TrentiniCheats.UI
             return page;
         }
 
+        /// <summary>
+        /// Página com rolagem: a coluna de controles (devolvida em <paramref name="page"/>) cresce com o
+        /// conteúdo; se passar da altura da janela, rola com a roda do mouse ou pela barra fina à direita.
+        /// </summary>
+        public static RectTransform ScrollArea(string name, Transform parent, out RectTransform page)
+        {
+            RectTransform root = GameUi.CreateRect(name, parent);
+            GameUi.Stretch(root);
+            var scroll = root.gameObject.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.inertia = false;
+            scroll.scrollSensitivity = 40f;
+
+            RectTransform viewport = GameUi.CreateRect("Viewport", root);
+            GameUi.Stretch(viewport);
+            viewport.offsetMax = new Vector2(-10f, 0f);
+            viewport.gameObject.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0f); // recebe a roda do mouse
+            viewport.gameObject.AddComponent<RectMask2D>();
+
+            page = Page(name + ".Inner", viewport);
+            page.anchorMin = new Vector2(0f, 1f);
+            page.anchorMax = new Vector2(1f, 1f);
+            page.pivot = new Vector2(0.5f, 1f);
+            page.offsetMin = Vector2.zero;
+            page.offsetMax = Vector2.zero;
+            page.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            RectTransform bar = GameUi.CreateRect("Scrollbar", root);
+            bar.anchorMin = new Vector2(1f, 0f);
+            bar.anchorMax = new Vector2(1f, 1f);
+            bar.pivot = new Vector2(1f, 0.5f);
+            bar.sizeDelta = new Vector2(8f, 0f);
+            bar.anchoredPosition = Vector2.zero;
+            bar.gameObject.AddComponent<Image>().color = new Color(0.85f, 0.85f, 0.85f);
+            RectTransform handleArea = GameUi.CreateRect("HandleArea", bar);
+            GameUi.Stretch(handleArea);
+            RectTransform handle = GameUi.CreateRect("Handle", handleArea);
+            GameUi.Stretch(handle);
+            var handleImage = handle.gameObject.AddComponent<Image>();
+            handleImage.color = new Color(0.45f, 0.45f, 0.45f);
+            var scrollbar = bar.gameObject.AddComponent<Scrollbar>();
+            scrollbar.handleRect = handle;
+            scrollbar.targetGraphic = handleImage;
+            scrollbar.direction = Scrollbar.Direction.BottomToTop;
+
+            scroll.viewport = viewport;
+            scroll.content = page;
+            scroll.verticalScrollbar = scrollbar;
+            scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+            return root;
+        }
+
         /// <summary>Faixa cinza-escura com título branco, como "Pacientes" na janela de Estatísticas.</summary>
         public static void Section(Transform page, string title)
         {

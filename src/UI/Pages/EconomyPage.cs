@@ -109,6 +109,8 @@ namespace TrentiniCheats.UI.Pages
                 xml.text = Strings.Format("ECO_XML", xmlPercent.HasValue ? PaymentMultiplier.FormatPercent(xmlPercent.Value) : "—");
                 effective.text = Strings.Format("ECO_EFFECTIVE", current.HasValue ? PaymentMultiplier.FormatPercent(current.Value) : "—");
             };
+
+            EconomyPageV11.Build(page);
         }
     }
 }

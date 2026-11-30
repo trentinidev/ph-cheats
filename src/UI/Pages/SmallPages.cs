@@ -18,6 +18,20 @@ namespace TrentiniCheats.UI.Pages
 
             Controls.Section(page, Strings.Get("BLD_INSTANT"));
             Controls.Label(Controls.Row(page, 40f), Strings.Get("BLD_INSTANT_HINT"), 14, FontStyle.Normal).alignment = TextAnchor.UpperLeft;
+
+            // v1.1
+            Text status = null;
+            Controls.Section(page, Strings.Get("BLD_UNLOCK"));
+            PatientsPageV11.Confirm confirm = null;
+            Controls.Button(Controls.Row(page), Strings.Get("BLD_UNLOCK_BUTTON"), 240f, () => confirm.Ask(Strings.Get("BLD_UNLOCK_ASK")));
+            confirm = new PatientsPageV11.Confirm(page, () => status.text = Strings.Format("BLD_UNLOCKED", BuildingCheats.UnlockAll()));
+
+            Controls.Section(page, Strings.Get("BLD_DIRT"));
+            RectTransform dirtRow = Controls.Row(page);
+            Controls.Switch(dirtRow, BuildingCheats.NoDirt.Value, on => BuildingCheats.NoDirt.Value = on);
+            Controls.Label(dirtRow, Strings.Get("BLD_NO_DIRT"), 15);
+            Controls.Button(Controls.Row(page), Strings.Get("BLD_CLEAN_NOW"), 200f, () => status.text = Strings.Format("BLD_CLEANED", BuildingCheats.CleanEverything()));
+            status = Controls.Label(Controls.Row(page, 22f), "", 14, FontStyle.Italic, -1f, Controls.TextMuted);
         }
     }
 

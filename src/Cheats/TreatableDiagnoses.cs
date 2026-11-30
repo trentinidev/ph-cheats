@@ -244,7 +244,8 @@ namespace TrentiniCheats.Cheats
             }
         }
 
-        private bool IsTreatable(GameDBMedicalCondition condition)
+        /// <summary>A doença é tratável no hospital agora (mesmo critério do sorteio).</summary>
+        public bool IsTreatable(GameDBMedicalCondition condition)
         {
             bool result;
             if (_conditionCache.TryGetValue(condition, out result))

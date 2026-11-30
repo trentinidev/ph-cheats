@@ -38,6 +38,8 @@ namespace TrentiniCheats.Cheats
         private static int _failed;
         private static ArrivalMode _batchMode;
         private static TreatableDiagnoses _snapshot;
+        private static GameDBMedicalCondition _forcedCondition;
+        private static float _sharedVisitTime = -1f;
 
         public static string Status { get; private set; } = "";
         public static bool Busy => _pending > 0;
@@ -52,13 +54,23 @@ namespace TrentiniCheats.Cheats
             && DayTime.Instance != null && InsuranceManager.Instance != null;
 
         /// <summary>Enfileira a geração; os pacientes são criados aos poucos no Tick.</summary>
-        public static void Request(int count)
+        public static void Request(int count) => Request(count, Mode.Value, null, simultaneous: false);
+
+        /// <summary>
+        /// Geração com opções: doença escolhida (null = sorteio entre as tratáveis) e chegada
+        /// simultânea (todos com a mesma hora de chegada, para o evento de múltiplas vítimas).
+        /// </summary>
+        public static void Request(int count, ArrivalMode mode, GameDBMedicalCondition condition, bool simultaneous)
         {
             if (!InGame || count <= 0)
             {
                 return;
             }
-            ArrivalMode mode = Mode.Value;
+            if (Busy)
+            {
+                Status = Strings.Get("PAT_BUSY");
+                return;
+            }
             string problem = Check(mode);
             if (problem != null)
             {
@@ -66,15 +78,25 @@ namespace TrentiniCheats.Cheats
                 return;
             }
             _batchMode = mode;
+            _forcedCondition = condition;
             _snapshot = TreatableDiagnoses.Snapshot();
-            if (_snapshot.Pick(mode == ArrivalMode.Ambulance ? PatientMobility.IMOBILE : PatientMobility.MOBILE) == null)
+            if (condition == null && _snapshot.Pick(mode == ArrivalMode.Ambulance ? PatientMobility.IMOBILE : PatientMobility.MOBILE) == null)
             {
                 Status = Strings.Get(mode == ArrivalMode.Ambulance ? "PAT_NO_TREATABLE_AMBULANCE" : "PAT_NO_TREATABLE");
                 _snapshot = null;
                 return;
             }
+            _sharedVisitTime = simultaneous ? NextVisitTime() : -1f;
             _pending += count;
             Status = Strings.Format("PAT_SPAWNING", _done, _done + _pending);
+            Plugin.Log.LogInfo("Gerar pacientes: " + count + " (" + mode + (condition != null ? ", " + condition.DatabaseID : "") + (simultaneous ? ", simultâneos" : "") + ")");
+        }
+
+        /// <summary>Chega em poucos minutos do relógio do jogo; a janela de chegada do jogo é de 0,1 h.</summary>
+        private static float NextVisitTime()
+        {
+            float now = DayTime.Instance.GetDayTimeHours();
+            return Mathf.Min(now + 0.02f + Random.Range(0f, 0.03f), 23.88f);
         }
 
         /// <summary>Por que não dá para gerar nesse modo agora (null = dá).</summary>
@@ -109,6 +131,8 @@ namespace TrentiniCheats.Cheats
                 // Saiu da partida no meio da geração: descarta o resto.
                 _pending = 0;
                 _snapshot = null;
+                _forcedCondition = null;
+                _sharedVisitTime = -1f;
                 return;
             }
             for (int i = 0; i < PerFrame && _pending > 0; i++)
@@ -140,6 +164,8 @@ namespace TrentiniCheats.Cheats
                 _done = 0;
                 _failed = 0;
                 _snapshot = null;
+                _forcedCondition = null;
+                _sharedVisitTime = -1f;
             }
             else
             {
@@ -156,13 +182,17 @@ namespace TrentiniCheats.Cheats
                 mobility = PatientMobility.IMOBILE;
             }
 
-            GameDBMedicalCondition condition = _snapshot.Pick(mobility);
+            GameDBMedicalCondition condition = _forcedCondition ?? _snapshot.Pick(mobility);
             if (condition == null && mobility == PatientMobility.IMOBILE && _batchMode == ArrivalMode.Mixed)
             {
                 mobility = PatientMobility.MOBILE; // misto sem doença de ambulância possível: vem andando
                 condition = _snapshot.Pick(mobility);
             }
-            InsuranceCompany insurance = PickInsurance(mobility);
+            // Doença escolhida pode sair com sintoma que impede andar: com ambulância disponível,
+            // usa um convênio que aceita paciente imóvel (ele aceita os andando também).
+            InsuranceCompany insurance = _forcedCondition != null && CanUseAmbulance()
+                ? PickInsurance(PatientMobility.IMOBILE)
+                : PickInsurance(mobility);
             if (condition == null || insurance == null)
             {
                 return false;
@@ -195,9 +225,7 @@ namespace TrentiniCheats.Cheats
                 }
             }
 
-            // Chega em poucos minutos do relógio do jogo; a janela de chegada do jogo é de 0,1 h.
-            float now = DayTime.Instance.GetDayTimeHours();
-            patient.m_state.m_fVisitTime = Mathf.Min(now + 0.02f + Random.Range(0f, 0.03f), 23.88f);
+            patient.m_state.m_fVisitTime = _sharedVisitTime >= 0f ? _sharedVisitTime : NextVisitTime();
             patient.m_state.m_patientState = PatientState.Spawned;
             ground.AddCharacter(entity);
             Ours.Add(patient);

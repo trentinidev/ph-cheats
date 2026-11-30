@@ -21,6 +21,7 @@ namespace TrentiniCheats.UI.Pages
             BuildHiring(page, report);
 
             status = Controls.Label(Controls.Row(page, 22f), "", 14, FontStyle.Italic, -1f, Controls.TextMuted);
+            StaffPageV11.Build(page);
         }
 
         private static Entity SelectedEmployee()

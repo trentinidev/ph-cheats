@@ -16,6 +16,7 @@ namespace TrentiniCheats.UI.Pages
             BuildArrival(page);
             BuildPatience(page);
             BuildNoDeaths(page);
+            PatientsPageV11.Build(page);
         }
 
         private static void BuildSpawner(RectTransform page)

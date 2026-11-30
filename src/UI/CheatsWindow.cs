@@ -15,6 +15,7 @@ namespace TrentiniCheats.UI
         private const int HeaderIcon = 494;
         private const float ContentHeight = 420f;
         private const float BottomMargin = 28f;
+        private const float MaxContentHeight = 760f;
         private static readonly Color InactiveBase = Color.white;
         private static readonly Color ActiveBase = new Color(0.33f, 0.33f, 0.33f);
 
@@ -29,7 +30,8 @@ namespace TrentiniCheats.UI
             public GameObject Button;
             public Image Base;
             public Image GlyphImage;
-            public GameObject Page;
+            public GameObject Page;       // raiz com rolagem (é ela que liga/desliga)
+            public RectTransform Inner;   // coluna com os controles (é ela que se mede)
         }
 
         private static readonly Tab[] Tabs =
@@ -351,7 +353,8 @@ namespace TrentiniCheats.UI
         private static GameObject BuildPage(Tab tab)
         {
             Controls.Font = _font;
-            RectTransform page = Controls.Page("Page." + tab.TitleKey, _content);
+            RectTransform scroll = Controls.ScrollArea("Page." + tab.TitleKey, _content, out RectTransform page);
+            tab.Inner = page;
             if (tab.Builder != null)
             {
                 try
@@ -368,8 +371,8 @@ namespace TrentiniCheats.UI
                 Text text = Controls.Label(Controls.Row(page, 120f), Strings.Format("PLACEHOLDER", tab.Stage), 18, FontStyle.Normal, -1f, Controls.TextMuted);
                 text.alignment = TextAnchor.MiddleCenter;
             }
-            page.gameObject.SetActive(false);
-            return page.gameObject;
+            scroll.gameObject.SetActive(false);
+            return scroll.gameObject;
         }
 
         /// <summary>Reajusta a altura da janela à aba ativa (para páginas que mostram/escondem linhas).</summary>
@@ -377,7 +380,7 @@ namespace TrentiniCheats.UI
         {
             if (_root != null && _root.activeSelf)
             {
-                FitToPage(Tabs[_activeTab].Page);
+                FitToPage(Tabs[_activeTab].Inner);
             }
         }
 
@@ -385,11 +388,11 @@ namespace TrentiniCheats.UI
         /// Ajusta a altura da janela ao conteúdo da aba, com a mesma conta do jogo
         /// (HospitalManagementPanelController.UpdateSize: altura + 155, conteúdo em −altura/2 − 165).
         /// </summary>
-        private static void FitToPage(GameObject page)
+        private static void FitToPage(RectTransform rect)
         {
-            var rect = (RectTransform)page.transform;
             LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
-            float height = Mathf.Max(LayoutUtility.GetPreferredHeight(rect), 140f);
+            // Acima de MaxContentHeight a aba rola (roda do mouse ou barra à direita).
+            float height = Mathf.Clamp(LayoutUtility.GetPreferredHeight(rect), 140f, MaxContentHeight);
             _content.sizeDelta = new Vector2(_content.sizeDelta.x, height);
             _content.anchoredPosition = new Vector2(0f, -height / 2f - 165f);
             var rootRect = (RectTransform)_root.transform;
@@ -417,7 +420,7 @@ namespace TrentiniCheats.UI
                 }
             }
             _subtitle.text = Strings.Get(Tabs[index].TitleKey);
-            FitToPage(Tabs[index].Page);
+            FitToPage(Tabs[index].Inner);
         }
     }
 }

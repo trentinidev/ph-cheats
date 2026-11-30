@@ -27,6 +27,7 @@ namespace TrentiniCheats.Cheats
             Enabled = config.Bind("Construcao", "ConstrucaoGratis", false,
                 "Construir não custa nada, mesmo com saldo negativo. Não fica gravado no save.");
             Enabled.SettingChanged += (s, e) => Apply();
+            NoDirt = config.Bind("Construcao", "SemSujeira", false, "Sangue e sujeira de andar não aparecem; desligado, tudo volta ao normal.");
         }
 
         public static void Tick()
@@ -59,6 +60,83 @@ namespace TrentiniCheats.Cheats
                 _original = configuration.m_freeBuilding;
             }
             configuration.m_freeBuilding = Enabled.Value || _original;
+        }
+
+        // ------------------------------------------------------------ v1.1: desbloquear e sujeira
+
+        public static ConfigEntry<bool> NoDirt;
+
+        /// <summary>
+        /// O mesmo que o "desbloquear tudo" do sandbox faz ao começar (InGameMenuController):
+        /// departamentos, internações, todos os tipos de sala e ambulâncias. Os objetos seguem as salas.
+        /// </summary>
+        public static int UnlockAll()
+        {
+            int departments = 0;
+            foreach (Department department in Hospital.Instance.m_departments)
+            {
+                department.Unlock();
+                department.UnlockHospitalization();
+                departments++;
+            }
+            InsuranceManager.Instance.m_state.DEBUG_UnlockRooms();
+            InsuranceManager.Instance.m_state.m_ambulancesUnlocked = true;
+            Plugin.Log.LogInfo("Desbloquear tudo: " + departments + " departamento(s), salas e ambulâncias.");
+            return departments;
+        }
+
+        /// <summary>Tira toda a sujeira e sangue que já existem (os zeladores ficam sem o que limpar).</summary>
+        public static int CleanEverything()
+        {
+            int tiles = 0;
+            foreach (Floor floor in Hospital.Instance.m_floors)
+            {
+                Tile[,] map = floor.m_mapPersistentData.m_tiles;
+                for (int x = 0; x < map.GetLength(0); x++)
+                {
+                    for (int y = 0; y < map.GetLength(1); y++)
+                    {
+                        Tile tile = map[x, y];
+                        if (tile != null && tile.m_dirtLevel > 0f)
+                        {
+                            tile.m_dirtLevel = 0f;
+                            tile.m_dirtType = DirtType.DIRT;
+                            tiles++;
+                        }
+                    }
+                }
+                floor.DirtyAllTiles();
+            }
+            Plugin.Log.LogInfo("Limpar tudo: " + tiles + " ladrilho(s).");
+            return tiles;
+        }
+
+        /// <summary>Sangue: o paciente sangrando suja o chão em WalkComponent.AddBlood.</summary>
+        [HarmonyPatch(typeof(WalkComponent), nameof(WalkComponent.AddBlood))]
+        private static class AddBloodPatch
+        {
+            private static bool Prefix(ref bool __result)
+            {
+                if (NoDirt.Value)
+                {
+                    __result = false;
+                    return false;
+                }
+                return true;
+            }
+        }
+
+        /// <summary>Sujeira de andar: o WalkComponent soma GetFeetPerkModifier no ladrilho; com 0 não suja.</summary>
+        [HarmonyPatch(typeof(Behavior), nameof(Behavior.GetFeetPerkModifier))]
+        private static class FeetPatch
+        {
+            private static void Postfix(ref float __result)
+            {
+                if (NoDirt.Value)
+                {
+                    __result = 0f;
+                }
+            }
         }
 
         [HarmonyPatch(typeof(InGameMenuController), nameof(InGameMenuController.Save))]
