@@ -55,6 +55,7 @@ namespace TrentiniCheats
             Cheats.ReputationCheats.Bind(Config);
             Cheats.EconomyCosts.Bind(Config);
             Cheats.DlcCheats.Bind(Config);
+            Cheats.DebugCheats.Bind(Config);
 
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
             Log.LogInfo($"{Name} {BuildInfo.Version} carregado.");
@@ -70,6 +71,7 @@ namespace TrentiniCheats
             Cheats.BuildingCheats.Tick();
             Cheats.NeedsCheats.Tick();
             Cheats.TimeCheats.Tick();
+            Cheats.DebugCheats.Tick();
             if (!ToggleKey.Value.IsDown() || MainPanelController.sm_instance == null || IsTyping())
             {
                 return;

@@ -46,7 +46,7 @@ namespace TrentiniCheats.UI
             // v1.1
             new Tab { TitleKey = "TAB_HOSPITAL", Stage = 1, Builder = Pages.HospitalPage.Build, IconInactive = 26, IconActive = 25 },
             new Tab { TitleKey = "TAB_DLCS", Stage = 3, Builder = Pages.DlcPage.Build, Glyph = 42 },
-            new Tab { TitleKey = "TAB_DEBUG", Stage = 4, IconInactive = 30, IconActive = 29 },
+            new Tab { TitleKey = "TAB_DEBUG", Stage = 4, Builder = Pages.DebugPage.Build, IconInactive = 30, IconActive = 29 },
         };
 
         private static GameObject _root;
